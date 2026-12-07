@@ -16,6 +16,8 @@ The studio's architecture and interior design website. It is a single static pag
 - **Process:** an interactive five-stage project timeline
 - **Consultation form:** three steps that build a brief and send it to the studio on WhatsApp
 - **Cinematic effects:** an opening logo sequence that plays once per visit, slow camera moves across the hero renders, a title that rises in word by word, images that wipe into view, parallax depth on scroll, a full-screen scene break and a soft film grain. Visitors whose devices ask for reduced motion get the page without these animations.
+- **Image effects:** 3D tilt with a light glare and brass corner frames on hover, parallax inside each frame as you scroll, and 3D designs that wipe into view one by one
+- **Image viewer:** the clicked picture grows into full screen over a blurred glow taken from the image itself, slides change with a soft blur, the current image drifts slowly, and there is a filmstrip, click-to-zoom, swiping, autoplay, and a panel showing the room, project, location and orientation
 - A light/dark mode switch, a scroll progress bar, a floating WhatsApp button and animations as sections scroll into view
 
 ## Images
