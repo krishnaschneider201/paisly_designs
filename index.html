@@ -515,7 +515,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
  <div class="stage" id="stage"></div>
  <a class="scue" href="#built">Scroll</a>
  <div class="tb">
-  <p class="kick">Paisly Designs · Built work · Karnataka &amp; Andhra Pradesh</p>
+  <p class="kick">Paisly Designs · Finished homes, photographed on site</p>
   <h1>Architecture and interiors, <em>designed as one</em></h1>
   <div class="hrow">
    <p>Every picture here is a finished home we built, photographed on site. Paisly plans homes, villas and workplaces from the elevation to the last fitting, shows you each room in 3D first, then builds it to match.</p>
@@ -831,18 +831,29 @@ const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){f
 const ALL=[...B.flatMap(p=>p.ph.filter(f=>!f.v)),...W];
 // tall screens (phones) get a vertical film made from portrait photos, so nothing is cropped to a sliver
 const tall=matchMedia('(max-aspect-ratio:1/1)').matches,hf=tall?'hero-v':'hero';
-const H=(tall?['m02','m03','m01','m08','m11','m07','mp-krishna-built','b40']:['b57','b47','b26','b02','b27','b12','b04','b32']).map(s=>ALL.find(w=>w.s===s)).filter(Boolean);
+// Meridian Park and the duplex villa only; wide screens pair tall photos side by side, as the film does
+const projOf=s=>{const p=B.find(p=>p.ph.some(f=>f.s===s));return p?(p.feat?'Meridian Park, Bengaluru':p.t):''};
+const one=s=>{const w=ALL.find(w=>w.s===s);return{s,t:w.t,a:w.a,p:projOf(s)}};
+const H=tall?['m02','b44','m01','b55','m03','b54','m08','mp-krishna-built'].map(one):[
+ one('b57'),
+ {s:'m02',t:'Wave-panelled TV wall and a curved sofa',a:'Living room',p:'Meridian Park, Bengaluru'},
+ {s:'b44',t:'Dining under the crystal chandelier',a:'Dining',p:'Duplex villa'},
+ {s:'m01',t:'Varanasi ghats relief beside the backlit pooja',a:'Pooja room',p:'Meridian Park, Bengaluru'},
+ one('b47'),
+ {s:'m03',t:'Terracotta and ivory kitchen with brass trims',a:'Kitchen',p:'Meridian Park, Bengaluru'},
+ {s:'m11',t:'Master bedroom and the Radha-Krishna mural wardrobe',a:'Bedroom',p:'Meridian Park, Bengaluru'},
+ {s:'m08',t:'Lit display niches and the foyer passage',a:'Dining and foyer',p:'Meridian Park, Bengaluru'}];
 const SEG=3.8,LEAD=.4; // each photo's slot in vid/hero.mp4 (seconds)
 const stage=$('stage');
 stage.innerHTML=(reduce?'':`<video id="hvid" muted loop playsinline preload="auto" poster="img/${H[0].s}.webp" aria-hidden="true"><source src="vid/${hf}.webm" type="video/webm"><source src="vid/${hf}.mp4" type="video/mp4"></video>`)+H.map((h,i)=>`<img src="img/${h.s}.webp" alt="${esc(h.t)}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('');
 const hv=$('hvid');let hi=-1,ht,vmode=false;
-const cap=i=>{if(i===hi)return;hi=i;[...stage.querySelectorAll('img')].forEach((im,k)=>im.classList.toggle('on',k===hi));$('hcap').textContent=H[hi].t;$('hcount').textContent=`${String(hi+1).padStart(2,'0')} / ${String(H.length).padStart(2,'0')} · ${H[hi].a} · Site photo`;
+const cap=i=>{if(i===hi)return;hi=i;[...stage.querySelectorAll('img')].forEach((im,k)=>im.classList.toggle('on',k===hi));$('hcap').textContent=H[hi].t;$('hcount').textContent=`${String(hi+1).padStart(2,'0')} / ${String(H.length).padStart(2,'0')} · ${H[hi].a} · ${H[hi].p}`;
  const hb=$('hbar');hb.style.animationDuration=(vmode?SEG:7)+'s';hb.classList.remove('run');void hb.offsetWidth;if(!reduce)hb.classList.add('run')};
 const showH=i=>{i=(i+H.length)%H.length;if(vmode){hv.currentTime=i*SEG+LEAD+.05;cap(i);return}
  cap(i);clearTimeout(ht);ht=setTimeout(()=>showH(hi+1),7000)};
 $('hprev').onclick=()=>showH(hi-1);$('hnext').onclick=()=>showH(hi+1);
 showH(0);
-if(hv){hv.addEventListener('timeupdate',()=>{if(vmode)cap(Math.max(0,Math.min(H.length-1,Math.floor((hv.currentTime-LEAD)/SEG))))});
+if(hv){hv.addEventListener('timeupdate',()=>{if(vmode&&!hv.seeking)cap(Math.max(0,Math.min(H.length-1,Math.floor((hv.currentTime-LEAD)/SEG))))});
  hv.addEventListener('playing',()=>{if(vmode)return;vmode=true;clearTimeout(ht);stage.classList.add('vmode');hi=-1;cap(Math.max(0,Math.floor((hv.currentTime-LEAD)/SEG)))},{once:true});
  hv.play().catch(()=>{});
  // pause the film when the hero is off screen, to save battery

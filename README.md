@@ -4,7 +4,7 @@ The studio's architecture and interior design website. It is a single static pag
 
 ## What's on the page
 
-- **Opening film:** the page opens on a slow, looping film of finished homes photographed on site (`vid/hero.mp4`, and a vertical `vid/hero-v.mp4` for phones), with captions that follow each room. The page always opens at the top.
+- **Opening film:** the page opens on a slow, looping film of finished homes photographed on site of Meridian Park and the duplex villa (`vid/hero.mp4`, where tall photos are paired side by side, and a vertical `vid/hero-v.mp4` for phones), with captions that follow each room. The page always opens at the top.
 - **Real work first:** the finished homes and the 3D vs real comparison come straight after it
 - A dark editorial design: full-screen hero slideshow, oversized serif headings, a services marquee, a studio statement that lights up word by word as you scroll, service rows with a hover image preview, and a custom cursor on desktop
 - **Finished homes:** the featured project scrolls sideways in a pinned gallery, and the other four projects have a large cover photo and a strip of every photo
