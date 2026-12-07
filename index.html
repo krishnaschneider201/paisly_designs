@@ -56,7 +56,7 @@ p{margin:0 0 1em}
 .cmp-list button span{grid-column:1/-1;padding:9px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
 .cmp-list button[aria-pressed=true]{border-color:var(--brass)}.cmp-list button[aria-pressed=true] span{color:var(--brass)}
 .st-head{margin-top:clamp(60px,9vw,120px)}.st-head h3{font:400 clamp(30px,3.4vw,44px)/1 "Cormorant Garamond",serif;margin:0}.st-head p{max-width:46ch;color:var(--mute);margin:0}
-@media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp-box{width:100%;max-height:none}}
+@media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp-box{width:100%;max-height:none}.cmp-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(-1 * max(4vw,18px));padding-right:max(4vw,18px)}.cmp-list button{flex:0 0 min(44%,200px);scroll-snap-align:start}}
 /* reveal */
 .rv{opacity:0;transform:translateY(50px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -546,7 +546,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <section class="band journey" id="journey">
  <div class="wrap">
   <p class="eyebrow"><b>02</b> 3D vs real</p>
-  <div class="built-head"><h2>What we drew,<br><em>what we built</em></h2><p>The same room as a 3D design and as a finished photograph from site. Drag the line across the picture to compare them.</p></div>
+  <div class="built-head"><h2>What we drew,<br><em>what we built</em></h2><p>Nine rooms, each shown as its 3D design and as a finished photograph from site. Drag the line across the picture to compare them.</p></div>
   <div class="cmp">
    <div class="cmp-box" id="cmpB" style="--x:50%">
     <img class="cmp-r" id="cmpR" alt="">
@@ -1081,6 +1081,8 @@ addEventListener('scroll',()=>requestAnimationFrame(lite),{passive:true});lite()
 const STORY=[
  ['Master bedroom','Prestige City, Meridian Park',[['mp-site-bedroom','On site','Ceiling and wall lines marked out on site'],['mp-krishna','3D design','Radha-Krishna mural wardrobe in 3D'],['mp-krishna-built','Finished','The mural wardrobe on handover day']]],
  ['Living room','Prestige City, Meridian Park',[['mp-bare-living','Bare flat','The living room as it was handed over to us'],['mp-site-living','On site','Wave panels for the TV wall going up'],['m02','Finished','Wave-panelled, backlit TV wall']]],
+ ['Entrance','Prestige City, Meridian Park',[['mp-bare-door','Bare flat','The entrance as it was handed over to us'],['mp-entry','3D design','Grooved arches with round brass discs'],['m04','Finished','The finished entrance passage']]],
+ ['Pooja unit','Prestige City, Meridian Park',[['mp-pooja','3D design','Brass-framed glass doors with Om and swastika drawers'],['m07','Finished','Built, beside the Varanasi ghats relief']]],
  ['Kitchen','Prestige City, Meridian Park',[['mp-kitchen','3D design','Terracotta and ivory with brass-framed glass'],['m03','Finished','Built as designed, with brass trims']]],
  ['Sink wall','Prestige City, Meridian Park',[['mp-sink','3D design','A tall terracotta unit beside the sink'],['m10','Finished','The same wall, built']]],
  ['Display niches','Prestige City, Meridian Park',[['mp-dining','3D design','Arched, lit niches beside the dining'],['m08','Finished','Crockery unit and lit display niches']]],
@@ -1098,9 +1100,12 @@ const STORY=[
 // 3D vs real: drag to compare
 {const PAIRS=[
  ['Master bedroom','mp-krishna','mp-krishna-built','3D design','Radha-Krishna mural wardrobe: the 3D design and the wardrobe on handover day.'],
+ ['Pooja unit','mp-pooja','m07','3D design','Brass-framed glass doors, a backlit panel and carved Om and swastika drawers, built to the drawing.'],
+ ['Entrance passage','mp-entry','m04','3D design','Grooved arches with round brass discs and mirrors, from the 3D view to the finished entrance.'],
  ['Kitchen','mp-kitchen','m03','3D design','Terracotta and ivory shutters with brass-framed glass, built as designed.'],
  ['Sink wall','mp-sink','m10','3D design','A tall terracotta unit beside the sink, drawn and then built.'],
  ['Display niches','mp-dining','m08','3D design','Arched, lit niches beside the dining table.'],
+ ['Bedroom shelves','mp-display','m13','3D design','Curved, lit open shelves beside the wardrobe, drawn and then built.'],
  ['Living room','mp-site-living','m02','On site','Wave panels for the TV wall going up, and the finished backlit wall.'],
  ['Pooja niche','b34','b40','Installation','The carved arch during installation, and finished with deities and brass.']];
  const box=$('cmpB'),inp=$('cmpI'),L=$('cmpL');let cur=0,touched=false;
