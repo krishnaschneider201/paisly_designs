@@ -1,23 +1,22 @@
-# Paisly Designs: Architecture & Interior Design Website
+# Paisly Designs website
 
-A static website with no build step. Open `index.html` in a browser to view it.
+The studio's architecture and interior design website. It is a single static page with no build step, so any static host works, including GitHub Pages, Netlify and Vercel. Open `index.html` in a browser to view it.
 
-## Add your photos
+## What's on the page
 
-Put your images in `assets/images/` with these names. Until a file exists, the site shows a neutral placeholder.
+- A hero slideshow of 3D renders, plus sections for the studio and its four services
+- **Finished homes:** real site photos from five completed projects, with a full-screen photo viewer
+- **3D designs:** 35 renders that visitors can filter by Elevations, Residences, Villas or Commercial
+- **Style finder:** three quick questions that match the visitor to a style from the portfolio and add it to their consultation brief
+- **From site to finished:** one pooja niche shown during installation and after handover
+- **Process:** an interactive five-stage project timeline
+- **Consultation form:** three steps that build a brief and send it to the studio on WhatsApp
+- A light/dark mode switch, a scroll progress bar, a floating WhatsApp button and animations as sections scroll into view
 
-| File | Where it appears |
-|------|------------------|
-| `hero.jpg` | Full-screen banner at the top |
-| `about-1.jpg`, `about-2.jpg` | Studio section |
-| `project-1.jpg` … `project-6.jpg` | Portfolio grid |
+## Images
 
-Landscape photos around 1600px wide work best.
+The `img/` folder holds every image. Each `name.webp` is the full-size image and `name-t.webp` is a smaller preview.
 
-## Things to replace in `index.html`
+## Walkthrough video
 
-- Contact details: address, phone and email (the `contact-list` section)
-- Project titles and descriptions (the `project-grid` section)
-- Client reviews (the `quote-slider` section)
-- Numbers in the banner stats (the `data-count` values)
-- Social media links in the footer
+The Meridian Park walkthrough video is not in this repository, because it was too large to copy here. To show it, upload the video as `vid/meridian-walkthrough.mp4`. The site finds it automatically and adds it to the Meridian Park project.

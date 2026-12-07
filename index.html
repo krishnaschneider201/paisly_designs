@@ -1,287 +1,624 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paisly Designs | Architecture &amp; Interior Design Studio</title>
-  <meta name="description" content="Paisly Designs is an architecture and interior design studio creating homes, offices and commercial spaces from concept to completion." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paisly Designs</title>
+<meta name="description" content="Paisly Designs: architecture and interior design studio. Elevations, home interiors, villa communities and commercial spaces, shown in photoreal 3D before work begins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a studio's own site, calm and confident, lets the renders speak
+   IDEA an architect's drawing set: title blocks, hairline rules, sheet references, the peacock linework from the logo
+   PICTURE the studio's own renders, full-bleed, with a drawing title block naming each view
+   COLOUR white paper, warm ink, peacock teal fields from the mark, brass for the one thing to act on, blush from the dining chairs
+   TYPE Cormorant Garamond (close to the Trajan-like wordmark) + Jost for text
+   LAYOUT laptop: image full width, title block anchored bottom-left over it; phone: image, then title block, then actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121615);--ink:light-dark(#1d1a17,#ece6dc);--mute:light-dark(#6b645c,#a59d92);--rule:light-dark(#e3ddd4,#2c3331);--paper:light-dark(#f7f4ef,#1a201f);--teal:light-dark(#0f4744,#0b3634);--teal2:light-dark(#d9e7e3,#1d3b38);--brass:light-dark(#a77b2c,#d4a955);--blush:light-dark(#e9c9bd,#5a3a31);--on:#f6f1e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] .lg{filter:invert(.92)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lg{filter:invert(.92)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:64ch}img{max-width:100%;display:block}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 15px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn.solid{background:var(--brass);border-color:var(--brass);color:#fff}.btn.solid:hover{filter:brightness(.92);background:var(--brass);color:#fff}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.ref{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-  <!-- ============ HEADER ============ -->
-  <header class="header" id="header">
-    <div class="container nav">
-      <a href="#home" class="logo" aria-label="Paisly Designs home">
-        <span class="logo-mark">P</span>
-        <span class="logo-text">Paisly<em>Designs</em></span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">Studio</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#process">Process</a>
-        <a href="#testimonials">Clients</a>
-        <a href="#contact" class="btn btn-small">Book a Consultation</a>
-      </nav>
-    </div>
-  </header>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand .m{width:40px;height:auto}.brand .w{width:104px;height:auto}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;font-size:15px;color:var(--mute)}.links a:hover,.links a.on{color:var(--ink)}
+.tel{font-size:15px;white-space:nowrap;text-decoration:none;font-weight:500}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--rule);background:none;color:var(--ink);font:500 14px Jost}
+@media(max-width:1020px){.tel{display:none}}
+@media(max-width:820px){.menu{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--rule)}.links.open{display:flex}.links a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--rule)}.nav .btn{display:none}}
+</style>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Paisly home"><img class="lg m" src="img/mark.png" alt=""><img class="lg w" src="img/word.png" alt="Paisly"></a>
+  <nav class="links" id="links">
+   <a href="#studio">Studio</a><a href="#services">Services</a><a href="#built">Finished homes</a><a href="#work">3D designs</a><a href="#finder">Style finder</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Switch light or dark mode" title="Light or dark mode"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block;margin:auto"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <a class="tel" href="tel:+919133566633">+91 91335 66633</a>
+  <a class="btn solid" href="#consult">Book a consultation</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ </div>
+</header>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="home">
-    <div class="hero-bg" data-img="assets/images/hero.jpg"></div>
-    <div class="container hero-content">
-      <p class="eyebrow">Architecture · Interiors · Turnkey</p>
-      <h1>Spaces designed<br />around the way you live.</h1>
-      <p class="hero-sub">Paisly Designs is an architecture and interior design studio. We take homes, offices and commercial spaces from the first sketch to the final handover.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn">View Our Work</a>
-        <a href="#contact" class="btn btn-ghost">Start Your Project</a>
-      </div>
-    </div>
-    <div class="hero-stats container">
-      <div><strong data-count="10">0</strong><span>Years of practice</span></div>
-      <div><strong data-count="150">0</strong><span>Projects delivered</span></div>
-      <div><strong data-count="120">0</strong><span>Happy clients</span></div>
-      <div><strong data-count="25">0</strong><span>Cities served</span></div>
-    </div>
-  </section>
+<style>
+.hero{position:relative;background:var(--teal)}
+.stage{position:relative;height:min(84svh,820px);min-height:460px;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1.04)}
+.stage img.on{opacity:1;animation:drift 9s ease-out forwards}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1)}}
+.tb{position:absolute;left:max(5vw,16px);bottom:clamp(20px,4vw,48px);width:min(560px,calc(100% - 32px));background:var(--bg);border:1px solid var(--ink);display:grid;grid-template-columns:1fr auto}
+.tb .main{grid-column:1/-1;padding:clamp(20px,3vw,32px);border-bottom:1px solid var(--ink)}
+.tb h1{font-size:clamp(36px,4.4vw,52px);margin-bottom:14px}
+.tb p{color:var(--mute);margin-bottom:20px}
+.tb .acts{display:flex;gap:10px;flex-wrap:wrap}
+.tb .cell{padding:12px 20px;font-size:14px}.tb .cell b{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+.tb .cell+.cell{border-left:1px solid var(--ink)}
+.tb .ctl{display:flex}.tb .ctl button{width:52px;border:0;border-left:1px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}.tb .ctl button:hover{background:var(--paper)}
+@media(max-width:640px){.stage{height:58svh;min-height:320px}.tb{position:static;width:auto;margin:0;border-inline:0}}
+</style>
+<section class="hero" id="top">
+ <div class="stage" id="stage"></div>
+ <div class="tb">
+  <div class="main">
+   <h1>Architecture and interiors, designed as one</h1>
+   <p>Paisly plans homes, villa communities and workplaces from the outer elevation to the last fitting, shows you every room in photoreal 3D before work begins, then sees it built on site.</p>
+   <div class="acts"><a class="btn solid" href="#consult">Plan my home</a><a class="btn" href="#built">See finished homes</a></div>
+  </div>
+  <div class="cell" aria-live="polite"><span class="ref" id="hcount">View 1 of 5</span><b id="hcap"></b></div>
+  <div class="ctl"><button id="hprev" aria-label="Previous view">‹</button><button id="hnext" aria-label="Next view">›</button></div>
+ </div>
+</section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="section about" id="about">
-    <div class="container about-grid">
-      <div class="about-media reveal">
-        <div class="img-frame tall" data-img="assets/images/about-1.jpg" data-label="Studio"></div>
-        <div class="img-frame small" data-img="assets/images/about-2.jpg" data-label="Detail"></div>
-      </div>
-      <div class="about-text reveal">
-        <p class="eyebrow">The Studio</p>
-        <h2>Architecture and interiors, designed as one.</h2>
-        <p>Most projects split the building and the interior between separate teams. We design both together, so the structure, light, materials and furniture all work as one plan.</p>
-        <p>Every project starts by listening. Then we turn how you live and work into drawings, 3D views and finally a finished space, on time and on budget.</p>
-        <ul class="ticks">
-          <li>One team from concept to handover</li>
-          <li>Photorealistic 3D views before construction</li>
-          <li>Clear, itemised quotations with no hidden costs</li>
-          <li>Dedicated site supervision and quality checks</li>
-        </ul>
-        <a href="#contact" class="link-arrow">Meet the team →</a>
-      </div>
-    </div>
-  </section>
+<style>
+.studio .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.studio figure{margin:0;position:relative}
+.studio figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.studio figcaption{font-size:13px;color:var(--mute);padding-top:10px;border-top:1px solid var(--rule);margin-top:12px}
+.studio h2{margin-bottom:22px}
+.lead{font-size:19px;line-height:1.55}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px;padding-top:28px;border-top:1px solid var(--rule)}
+.pair h3{font-size:24px;margin-bottom:8px}.pair p{color:var(--mute);font-size:15.5px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border:1px solid var(--rule)}
+.tally a{padding:16px;text-decoration:none;border-left:1px solid var(--rule)}.tally a:first-child{border-left:0}.tally a:hover{background:var(--paper)}
+.tally b{display:block;font:500 40px/1 "Cormorant Garamond",serif}.tally span{font-size:14px;color:var(--mute)}
+@media(max-width:780px){.studio .wrap{grid-template-columns:1fr}.studio figure img{aspect-ratio:16/11}.pair{grid-template-columns:1fr}.tally b{font-size:34px}.tally a{padding:12px}}
+</style>
+<section class="band studio" id="studio">
+ <div class="wrap">
+  <figure><img src="img/c-cabin.webp" alt="Director's cabin with a tropical mural set in an arch, timber slat walls" loading="lazy"><figcaption>Director's cabin, commercial interior by Paisly</figcaption></figure>
+  <div>
+   <h2>Spaces that hold culture, craft and the people who use them</h2>
+   <p class="lead">At Paisly we see architecture as more than structure. A building carries culture, creativity and community, and a good room quietly makes life better. We were set up with a passion for new ideas and a commitment to doing things properly, and every space we design is built around that.</p>
+   <div class="pair">
+    <div><h3>Our philosophy</h3><p>Architecture can transform an environment. We bring artistic vision and technical expertise to every commission, and treat each site's particular challenges as the place where the best ideas come from.</p></div>
+    <div><h3>Our approach</h3><p>Collaboration sits at the heart of the practice. We work closely with you from concept to completion, so your vision is not just built but made better along the way.</p></div>
+   </div>
+   <div class="tally" id="tally"></div>
+  </div>
+ </div>
+</section>
 
-  <!-- ============ SERVICES ============ -->
-  <section class="section services" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">What We Do</p>
-        <h2>Services</h2>
-        <p>From a single room to a complete building, we cover every stage of design and delivery.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V20L24 6l18 14v22H30V28H18v14z"/></svg>
-          <h3>Architectural Design</h3>
-          <p>Site planning, concept design, floor plans, elevations, structural coordination and approval drawings for homes, villas and commercial buildings.</p>
-        </article>
-        <article class="service-card reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32v8H8zM12 30V18h24v12M14 38v4M34 38v4M18 18v-6h12v6"/></svg>
-          <h3>Interior Design</h3>
-          <p>Space planning, material and colour palettes, lighting design, custom furniture and decor for residences, offices, retail and hospitality.</p>
-        </article>
-        <article class="service-card reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l18 10v20L24 44 6 34V14zM24 4v40M6 14l18 10 18-10"/></svg>
-          <h3>3D Visualisation</h3>
-          <p>Photorealistic renders and walkthroughs, so you can see and approve your space before any work begins on site.</p>
-        </article>
-        <article class="service-card reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 40V16h10v24M26 40V8h10v32M15 22h4M15 28h4M29 14h4M29 20h4M29 26h4"/></svg>
-          <h3>Turnkey Execution</h3>
-          <p>Civil work, carpentry, false ceilings, electrical, plumbing and finishing, managed by our team with one point of contact.</p>
-        </article>
-        <article class="service-card reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10zM30 6v8h8M16 24h16M16 30h16M16 36h10"/></svg>
-          <h3>Renovation &amp; Remodelling</h3>
-          <p>Fresh layouts and upgrades for existing homes and offices, with careful planning to keep disruption low.</p>
-        </article>
-        <article class="service-card reveal">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40c6-14 14-20 18-20s12 6 18 20M24 20V6M18 10l6-4 6 4"/></svg>
-          <h3>Landscape &amp; Exteriors</h3>
-          <p>Facades, gardens, terraces and outdoor living areas that suit the architecture and the local climate.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<style>
+.svc{background:var(--teal);color:var(--on)}
+.svc .ref{color:#b9cbc6}
+.svc .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.svc .head p{color:#cddbd7;margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2f6461;border:1px solid #2f6461}
+.card{background:var(--teal);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .t{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:27px;margin-bottom:10px}
+.card ul{margin:0 0 18px;padding:0;list-style:none;font-size:15px;color:#d7e3df}
+.card li{padding:5px 0;border-bottom:1px solid #2f6461}
+.card button{margin-top:auto;align-self:flex-start;min-height:44px;background:none;border:0;border-bottom:1px solid var(--brass);color:var(--on);font:500 15px Jost;padding:0;cursor:pointer}
+.card button:hover{color:#e8c77f}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band svc" id="services">
+ <div class="wrap">
+  <div class="head"><h2>Four disciplines under one roof</h2><p>One team, so the façade, the plan and the interior agree with each other.</p></div>
+  <div class="cards">
+   <article class="card"><img src="img/e3-t.webp" alt="Four-storey residence with layered balconies" loading="lazy"><div class="t"><h3>Architecture and elevations</h3><ul><li>Independent homes and apartment blocks</li><li>Front elevations and façade redesign</li><li>Terraces, pergolas and planted balconies</li></ul><button data-go="Elevations">View elevations</button></div></article>
+   <article class="card"><img src="img/r3-t.webp" alt="Double-height living room with a feature staircase" loading="lazy"><div class="t"><h3>Home interiors</h3><ul><li>2, 3 and 4 BHK apartments</li><li>Living, dining, kitchens and bedrooms</li><li>Pooja rooms, kids' rooms, home theatres</li></ul><button data-go="Residences">View residences</button></div></article>
+   <article class="card"><img src="img/v3-t.webp" alt="Tree-lined avenue of villas" loading="lazy"><div class="t"><h3>Villa communities</h3><ul><li>Layout and master planning</li><li>Entrances, clubhouses and pools</li><li>Landscape, lawns and garden features</li></ul><button data-go="Villas">View villas</button></div></article>
+   <article class="card"><img src="img/c-cafe-t.webp" alt="Café with arched mural bays" loading="lazy"><div class="t"><h3>Commercial and hospitality</h3><ul><li>Offices, receptions and cabins</li><li>Meeting rooms and workspaces</li><li>Cafés and restaurants</li></ul><button data-go="Commercial">View commercial</button></div></article>
+  </div>
+ </div>
+</section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section class="section projects" id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Portfolio</p>
-        <h2>Selected Projects</h2>
-      </div>
-      <div class="filters reveal" role="tablist">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="architecture">Architecture</button>
-        <button class="filter" data-filter="residential">Residential Interiors</button>
-        <button class="filter" data-filter="commercial">Commercial</button>
-      </div>
-      <div class="project-grid" id="projectGrid">
-        <!-- Each project: replace data-img with your photo path, then edit the title and details. -->
-        <figure class="project wide" data-cat="architecture">
-          <div class="img-frame" data-img="assets/images/project-1.jpg" data-label="Villa"></div>
-          <figcaption><span>Architecture</span><h3>The Courtyard Villa</h3><p>4 BHK independent residence · 4,200 sq ft</p></figcaption>
-        </figure>
-        <figure class="project" data-cat="residential">
-          <div class="img-frame" data-img="assets/images/project-2.jpg" data-label="Living"></div>
-          <figcaption><span>Residential Interiors</span><h3>Warm Minimal Apartment</h3><p>3 BHK apartment · Full interiors</p></figcaption>
-        </figure>
-        <figure class="project" data-cat="commercial">
-          <div class="img-frame" data-img="assets/images/project-3.jpg" data-label="Office"></div>
-          <figcaption><span>Commercial</span><h3>Studio Workspace</h3><p>Office interiors · 60 seats</p></figcaption>
-        </figure>
-        <figure class="project" data-cat="residential">
-          <div class="img-frame" data-img="assets/images/project-4.jpg" data-label="Kitchen"></div>
-          <figcaption><span>Residential Interiors</span><h3>Modular Kitchen &amp; Dining</h3><p>Kitchen remodel · Custom joinery</p></figcaption>
-        </figure>
-        <figure class="project" data-cat="architecture">
-          <div class="img-frame" data-img="assets/images/project-5.jpg" data-label="Facade"></div>
-          <figcaption><span>Architecture</span><h3>Terrace House</h3><p>G+2 residence · Facade &amp; landscape</p></figcaption>
-        </figure>
-        <figure class="project wide" data-cat="commercial">
-          <div class="img-frame" data-img="assets/images/project-6.jpg" data-label="Café"></div>
-          <figcaption><span>Commercial</span><h3>Neighbourhood Café</h3><p>Hospitality interiors · Turnkey</p></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+<style>
+.built h2{margin-bottom:10px}.built .intro{color:var(--mute);margin-bottom:40px}
+.proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--rule);align-items:start}
+.proj:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.proj:nth-child(even) .cover{order:2}
+.cover{padding:0;border:0;background:var(--paper);cursor:zoom-in;display:block;width:100%;overflow:hidden}
+.cover img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}.cover:hover img{transform:scale(1.02)}
+.proj .yr{font-size:14px;color:var(--mute);margin-bottom:6px}
+.proj h3{font-size:clamp(30px,3.2vw,40px);margin-bottom:12px}
+.proj p{color:var(--mute)}
+.rooms{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding:0;list-style:none}
+.rooms li{font-size:13.5px;padding:4px 10px;border:1px solid var(--rule)}
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3.5vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ink);align-items:center}
+.feat h3{font-size:clamp(34px,3.8vw,48px);margin-bottom:14px}.feat p{color:var(--mute)}
+.ft-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ft-m button{padding:0;border:0;background:var(--paper);cursor:zoom-in;position:relative;overflow:hidden}
+.ft-m img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .6s}.ft-m button:hover img{transform:scale(1.03)}
+.ft-m .vt{cursor:pointer}.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,71,68,.72);color:#fff;font:500 14px Jost;text-align:center;padding:10px}
+.play i{width:54px;height:54px;border-radius:50%;border:2px solid #fff;position:relative}.play i::after{content:"";position:absolute;left:21px;top:16px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+@media(max-width:520px){.ft-m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.strip button{padding:0;border:0;background:var(--paper);cursor:zoom-in;position:relative}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+.strip .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,71,68,.82);color:#fff;font:500 18px Jost}
+@media(max-width:760px){.proj,.proj:nth-child(even){grid-template-columns:1fr}.proj:nth-child(even) .cover{order:0}}
+</style>
+<section class="band built" id="built">
+ <div class="wrap">
+  <h2>Finished homes</h2>
+  <p class="intro">Real photographs from completed sites. This is what the drawings become.</p>
+  <div id="projs"></div>
+ </div>
+</section>
 
-  <!-- ============ PROCESS ============ -->
-  <section class="section process" id="process">
-    <div class="container">
-      <div class="section-head light reveal">
-        <p class="eyebrow">How We Work</p>
-        <h2>Our Process</h2>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><span>01</span><h3>Consultation</h3><p>We visit the site, understand your needs, lifestyle and budget, and agree the scope.</p></li>
-        <li class="reveal"><span>02</span><h3>Concept &amp; Planning</h3><p>Layouts, mood boards and material palettes that set the direction of the design.</p></li>
-        <li class="reveal"><span>03</span><h3>Design &amp; 3D</h3><p>Detailed drawings and 3D views, refined with you until every detail is approved.</p></li>
-        <li class="reveal"><span>04</span><h3>Execution</h3><p>Our team builds on site with regular updates, quality checks and timeline tracking.</p></li>
-        <li class="reveal"><span>05</span><h3>Handover</h3><p>Final styling, a walkthrough and a ready-to-use space, plus after-handover support.</p></li>
-      </ol>
-    </div>
-  </section>
+<style>
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--ink)}
+.tabs button{min-height:44px;padding:0 16px;border:0;border-left:1px solid var(--ink);background:none;color:var(--ink);font:500 15px Jost;cursor:pointer;white-space:nowrap}
+.tabs button:first-child{border-left:0}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button small{font-size:13px;opacity:.65;margin-left:4px}
+.grid{columns:3 300px;column-gap:16px}
+.tile{break-inside:avoid;margin:0 0 16px;display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:var(--ink)}
+.tile .im{overflow:hidden;background:var(--paper)}
+.tile img{width:100%;height:auto;transition:transform .5s}
+.tile:hover img{transform:scale(1.03)}
+.tile .c{display:flex;justify-content:space-between;gap:12px;padding:9px 0 0;font-size:14.5px;border-top:0}
+.tile .c span:last-child{color:var(--mute);white-space:nowrap}
+</style>
+<section class="band work" id="work">
+ <div class="wrap">
+  <div class="head"><div><h2>3D designs</h2><p class="ref" style="margin:10px 0 0">Photoreal views made for clients before construction. Click any view to open it full size.</p></div><div class="tabs" id="tabs" role="group" aria-label="Filter projects"></div></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
 
-  <!-- ============ TESTIMONIALS ============ -->
-  <section class="section testimonials" id="testimonials">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Client Words</p>
-        <h2>What Our Clients Say</h2>
-      </div>
-      <div class="quote-slider reveal">
-        <!-- Replace these with real client reviews. -->
-        <blockquote class="quote active">
-          <p>“Client review goes here: what the project was and what it was like to work with the studio.”</p>
-          <cite>Client name · Residential project</cite>
-        </blockquote>
-        <blockquote class="quote">
-          <p>“Second client review: a sentence or two on the design, the timeline and the finished result.”</p>
-          <cite>Client name · Office interiors</cite>
-        </blockquote>
-        <blockquote class="quote">
-          <p>“Third client review: what stood out about the team, the 3D views or the site work.”</p>
-          <cite>Client name · Villa architecture</cite>
-        </blockquote>
-        <div class="quote-dots" id="quoteDots"></div>
-      </div>
-    </div>
-  </section>
+<style>
+.lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d0f0f;color:#f1ece4}
+.lb::backdrop{background:#0d0f0f}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lb .bar{display:flex;align-items:center;gap:12px;padding:10px max(3vw,12px);font-size:14px}
+.lb .bar .sp{margin-left:auto}
+.lb button{min-width:48px;min-height:48px;background:none;border:1px solid #3a3f3e;color:#f1ece4;font:500 15px Jost;cursor:pointer}
+.lb button:hover{border-color:#f1ece4}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:0 max(3vw,12px)}
+.track img,.track video{max-height:calc(100dvh - 150px);width:auto;max-width:100%;object-fit:contain;background:#000}
+.lb .cap{padding:12px max(3vw,12px) 18px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.lb .cap b{font:500 24px "Cormorant Garamond",serif}.lb .cap span{color:#a9a39a;font-size:14px}
+</style>
+<dialog class="lb" id="lb" aria-label="Project viewer">
+ <div class="bar"><span id="lbn"></span><button class="sp" id="lbplay" aria-pressed="false">Play</button><button id="lbp" aria-label="Previous">‹</button><button id="lbx" aria-label="Next">›</button><button id="lbc" aria-label="Close viewer">Close</button></div>
+ <div class="track" id="track"></div>
+ <div class="cap"><b id="lbt"></b><span id="lbk"></span></div>
+</dialog>
 
-  <!-- ============ CTA ============ -->
-  <section class="cta">
-    <div class="container cta-inner reveal">
-      <h2>Have a space in mind?</h2>
-      <p>Tell us about it. We'll get back to you within one working day.</p>
-      <a href="#contact" class="btn">Book a Free Consultation</a>
-    </div>
-  </section>
+<style>
+.proc{background:var(--paper)}
+.proc h2{margin-bottom:12px}.proc .intro{color:var(--mute);margin-bottom:36px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-bottom:28px}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:2px;background:var(--rule)}
+.route .fill{position:absolute;left:10%;top:23px;height:2px;background:var(--brass);transition:width .5s}
+.st{position:relative;background:none;border:0;color:var(--ink);font:500 15px Jost;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 6px;text-align:center}
+.st i{width:48px;height:48px;border-radius:50%;border:2px solid var(--rule);background:var(--bg);display:grid;place-items:center;font:600 18px "Cormorant Garamond",serif;font-style:normal;transition:.3s}
+.st[aria-selected=true] i,.st.done i{border-color:var(--brass);background:var(--brass);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);background:var(--bg);border:1px solid var(--rule);padding:clamp(20px,3vw,36px);align-items:center}
+.panel img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.panel h3{font-size:32px;margin-bottom:12px}.panel ul{padding-left:18px;color:var(--mute);margin:12px 0 0}.panel li{margin-bottom:6px}
+@media(max-width:720px){.route{grid-template-columns:1fr;gap:6px}.route::before,.route .fill{display:none}.st{flex-direction:row;text-align:left}.st i{width:40px;height:40px;flex:none}.panel{grid-template-columns:1fr}}
+</style>
+<section class="band proc" id="process">
+ <div class="wrap">
+  <h2>How a project moves</h2>
+  <p class="intro">Five stages, each signed off by you before the next begins. Pick a stage to see what it involves.</p>
+  <div class="route" role="tablist" id="route"><span class="fill" id="fill"></span></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+ </div>
+</section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section contact" id="contact">
-    <div class="container contact-grid">
-      <div class="contact-info reveal">
-        <p class="eyebrow">Get in Touch</p>
-        <h2>Let's design your space.</h2>
-        <p>Share a few details about your project and we'll set up a consultation.</p>
-        <!-- Replace with your real studio details. -->
-        <ul class="contact-list">
-          <li><strong>Studio</strong><span>Your studio address, City</span></li>
-          <li><strong>Phone</strong><a href="tel:+910000000000">+91 00000 00000</a></li>
-          <li><strong>Email</strong><a href="mailto:hello@paislydesigns.com">hello@paislydesigns.com</a></li>
-          <li><strong>Hours</strong><span>Mon – Sat, 10:00 – 19:00</span></li>
-        </ul>
-      </div>
-      <form class="contact-form reveal" id="contactForm" novalidate>
-        <div class="row">
-          <label>Name<input type="text" name="name" required /></label>
-          <label>Phone<input type="tel" name="phone" required /></label>
-        </div>
-        <label>Email<input type="email" name="email" required /></label>
-        <div class="row">
-          <label>Project type
-            <select name="type">
-              <option>Architecture</option>
-              <option>Residential Interiors</option>
-              <option>Commercial Interiors</option>
-              <option>Turnkey (Architecture + Interiors)</option>
-              <option>Renovation</option>
-            </select>
-          </label>
-          <label>Budget
-            <select name="budget">
-              <option>Under ₹10 Lakh</option>
-              <option>₹10 – 25 Lakh</option>
-              <option>₹25 – 50 Lakh</option>
-              <option>₹50 Lakh +</option>
-            </select>
-          </label>
-        </div>
-        <label>Tell us about your project<textarea name="message" rows="4"></textarea></label>
-        <button type="submit" class="btn">Send Enquiry</button>
-        <p class="form-note" id="formNote" role="status"></p>
-      </form>
-    </div>
-  </section>
+<style>
+.cons .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cons h2{margin-bottom:10px}.cons .sub{color:var(--mute);margin-bottom:24px}
+.steps{display:flex;border:1px solid var(--rule);margin-bottom:24px}
+.steps span{flex:1;padding:10px 14px;font-size:14px;color:var(--mute);border-left:1px solid var(--rule)}.steps span:first-child{border-left:0}
+.steps span.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--brass);font-weight:500}
+.steps span.ok{color:var(--ink)}
+fieldset{border:0;padding:0;margin:0}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.f .full{grid-column:1/-1}
+label,.lbl{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:0}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:0;border-color:var(--brass)}
+.pre{display:flex}.pre span{display:grid;place-items:center;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-right:0;font-size:15px;color:var(--mute)}
+.err{color:light-dark(#a3271b,#ff8a7a);font-size:13.5px;margin-top:5px;min-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400;font-size:15px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);cursor:pointer;user-select:none}
+.chips input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.chips input:focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.brief{position:sticky;top:92px;background:var(--teal);color:var(--on);padding:26px}
+.brief h3{font-size:28px;margin-bottom:4px}.brief .ref{color:#b9cbc6;margin-bottom:16px}
+.brief dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0}
+.brief dt,.brief dd{padding:9px 0;border-top:1px solid #2f6461;font-size:15px}
+.brief dt{color:#b9cbc6;padding-right:16px}.brief dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.brief dd.no{color:#7fa29c}
+.brief .peek{margin-top:16px;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.95}
+.done{border:1px solid var(--brass);padding:26px;background:var(--paper)}
+.done h3{font-size:32px;margin-bottom:10px}.done .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:860px){.cons .wrap{grid-template-columns:1fr}.brief{position:static;order:-1}}
+@media(max-width:520px){.f{grid-template-columns:1fr}.steps span{padding:10px 8px;font-size:13px}}
+</style>
+<section class="band cons" id="consult">
+ <div class="wrap">
+  <div>
+   <h2>Book a design consultation</h2>
+   <p class="sub">Tell us about the space. It takes about two minutes, and your answers are kept on this device until you send them.</p>
+   <div class="steps" id="steps"><span>1. About you</span><span>2. Your space</span><span>3. Review</span></div>
+   <form id="form" novalidate>
+    <fieldset data-step="0">
+     <div class="f">
+      <div class="full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
+      <div><label for="mobile">Mobile number</label><div class="pre"><span>+91</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" required></div><div class="err" id="e-mobile"></div></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
+      <div class="full"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><div class="err" id="e-city"></div></div>
+     </div>
+    </fieldset>
+    <fieldset data-step="1" hidden>
+     <div class="f">
+      <div class="full"><span class="lbl">Type of space</span><div class="chips" id="type"></div><div class="err" id="e-type"></div></div>
+      <div class="full"><span class="lbl">Rooms to design <span class="ref">(pick any)</span></span><div class="chips" id="rooms"></div></div>
+      <div><label for="budget">Budget</label><select id="budget" name="budget" required><option value="">Choose a range</option><option>₹8–15 lakh</option><option>₹15–20 lakh</option><option>Above ₹20 lakh</option><option>Not sure yet</option></select><div class="err" id="e-budget"></div></div>
+      <div><label for="poss">Possession</label><select id="poss" name="poss" required><option value="">When do you get the keys?</option><option>Already have it</option><option>Within 3 months</option><option>3 to 6 months</option><option>More than 6 months</option></select><div class="err" id="e-poss"></div></div>
+      <div class="full"><label for="apt">Apartment or project name</label><input id="apt" name="apt" required><div class="err" id="e-apt"></div></div>
+      <div class="full"><label for="notes">Anything else? <span class="ref">(optional)</span></label><textarea id="notes" name="notes" placeholder="Styles you like, who lives there, things you want to keep"></textarea></div>
+     </div>
+    </fieldset>
+    <fieldset data-step="2" hidden>
+     <p>Check the brief on the right. If it looks right, send it to the studio on WhatsApp. It opens with the message already written, so you just press send.</p>
+    </fieldset>
+    <div class="nav2"><button type="button" class="btn" id="back" hidden>Back</button><button type="submit" class="btn solid" id="next" style="margin-left:auto">Continue</button></div>
+   </form>
+   <div class="done" id="done" hidden>
+    <h3>Your brief is ready</h3>
+    <p>Send it on WhatsApp to +91 91335 66633, or copy it and share it however you prefer. The studio will call you back to fix a time.</p>
+    <div class="acts"><a class="btn solid" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="copy" type="button">Copy brief</button><button class="btn" id="again" type="button">Start again</button></div>
+    <p class="ref" id="copied" style="margin:12px 0 0" aria-live="polite"></p>
+   </div>
+  </div>
+  <aside class="brief" aria-live="polite">
+   <h3>Your brief</h3><p class="ref">Fills in as you type</p>
+   <dl id="sum"></dl>
+   <img class="peek" id="peek" src="img/r4-t.webp" alt="">
+  </aside>
+ </div>
+</section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="#home" class="logo light"><span class="logo-mark">P</span><span class="logo-text">Paisly<em>Designs</em></span></a>
-        <p>Architecture &amp; interior design studio.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="#about">Studio</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </div>
-      <div>
-        <h4>Follow</h4>
-        <a href="#">Instagram</a><a href="#">Pinterest</a><a href="#">LinkedIn</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© <span id="year"></span> Paisly Designs. All rights reserved.</p>
-    </div>
-  </footer>
+<style>
+.finder{background:var(--paper)}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.finder h2{margin-bottom:12px}.finder .sub{color:var(--mute)}
+.q{border:1px solid var(--rule);background:var(--bg);padding:clamp(18px,3vw,30px)}
+.q .ref{margin-bottom:6px}.q h3{font-size:30px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opts button{min-height:56px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:none;color:var(--ink);font:500 15px Jost;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.opts button:hover{border-color:var(--brass);transform:translateY(-2px)}
+.bar2{height:3px;background:var(--rule);margin-bottom:22px}.bar2 i{display:block;height:100%;background:var(--brass);transition:width .4s}
+.res h3{font-size:clamp(32px,3.6vw,44px);margin-bottom:10px}
+.res .trio{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;margin:18px 0}
+.res .trio img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;min-height:120px}
+.res .trio img:first-child{grid-row:1/3;aspect-ratio:4/5}
+.res .acts{display:flex;gap:10px;flex-wrap:wrap}
+.journey .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.jv{position:relative;aspect-ratio:3/4;max-height:78svh;overflow:hidden;background:var(--paper)}
+.jv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.jv img.off{opacity:0}
+.jv .tag{position:absolute;left:12px;top:12px;background:var(--bg);color:var(--ink);font:500 13px Jost;padding:6px 10px;border:1px solid var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ink);margin:18px 0}
+.seg button{min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);font:500 15px Jost;cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.finder .wrap,.journey .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band finder" id="finder">
+ <div class="wrap">
+  <div>
+   <h2>Find your style in three taps</h2>
+   <p class="sub">Answer three quick questions and we will match you to a look from our own portfolio. You can add it to your consultation brief in one click.</p>
+  </div>
+  <div class="q" id="quiz" aria-live="polite"></div>
+ </div>
+</section>
 
-  <script src="js/main.js"></script>
+<section class="band journey" id="journey">
+ <div class="wrap">
+  <div class="jv" id="jv">
+   <img src="img/b34.webp" alt="Pooja niche during installation, before the deities and lamps were placed" class="off" loading="lazy">
+   <img src="img/b40.webp" alt="The same pooja niche finished, with deities, flowers and brass details" loading="lazy">
+   <span class="tag" id="jtag">Finished</span>
+  </div>
+  <div>
+   <h2>From site to finished</h2>
+   <p class="lead" style="margin-top:18px">The same carved-arch pooja niche, photographed mid-installation and on handover day. We stay on site so what gets built matches what you approved.</p>
+   <div class="seg" role="group" aria-label="Choose a stage"><button data-j="0" aria-pressed="false">During installation</button><button data-j="1" aria-pressed="true">Finished</button></div>
+   <p class="ref">Marble-floor apartment, completed 2024</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.vm{background:var(--blush)}
+.vm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vm img{width:100%;aspect-ratio:16/11;object-fit:cover}
+.vm h2{margin-bottom:24px}
+.vm h3{font-size:28px;margin:18px 0 8px}
+@media(max-width:760px){.vm .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band vm" id="vision">
+ <div class="wrap">
+  <div><img src="img/v-masterplan.webp" alt="Aerial render of a villa layout master plan with a central park" loading="lazy"><p class="ref" style="margin-top:10px;color:inherit;opacity:.75">Layout master plan, villa community</p></div>
+  <div>
+   <h2>Where we are taking the practice</h2>
+   <h3>Vision</h3>
+   <p>Architecture that is not just functional but transformative: spaces that lift the everyday and that people are proud to come home to, work in and gather in.</p>
+   <h3>Mission</h3>
+   <p>Design with our clients, not for them. We use 3D modelling and immersive walkthroughs so you can stand in a room, change it and approve it long before construction starts.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ct{background:var(--teal);color:var(--on)}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end}
+.ct h2{font-size:clamp(38px,5.4vw,64px);margin-bottom:18px}
+.ct p{color:#cddbd7}
+.ct .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.ct .btn{border-color:var(--on);color:var(--on)}.ct .btn:hover{background:var(--on);color:var(--teal)}
+.ct .btn.solid{border-color:var(--brass);color:#fff}
+.ct dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.ct dt,.ct dd{padding:14px 0;border-top:1px solid #2f6461}
+.ct dt{color:#b9cbc6;padding-right:24px;font-size:14px}.ct dd{margin:0;font-size:17px}
+.ct dd a{text-decoration:none;border-bottom:1px solid var(--brass)}
+.ft{padding:28px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+.ft .brand .m{width:32px}.ft .brand .w{width:88px}
+.ft nav{display:flex;gap:18px;flex-wrap:wrap}.ft nav a{text-decoration:none;padding:8px 0}
+@media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Let's build together</h2>
+   <p>Every project is a chance to make something that lasts. Whether it is one room or a whole community, start with a conversation and we will take it from there.</p>
+   <div class="acts"><a class="btn solid" href="#consult">Book a consultation</a><a class="btn" href="https://wa.me/919133566633" target="_blank" rel="noopener">WhatsApp the studio</a></div>
+  </div>
+  <dl>
+   <dt>Call</dt><dd><a href="tel:+919133566633">+91 91335 66633</a></dd>
+   <dt>WhatsApp</dt><dd><a href="https://wa.me/919133566633" target="_blank" rel="noopener">+91 91335 66633</a></dd>
+   <dt>Speak to</dt><dd>Kavya Anivilla</dd>
+   <dt>We design</dt><dd>Elevations, home interiors, villa communities, offices and cafés</dd>
+  </dl>
+ </div>
+</section>
+<footer class="ft">
+ <a class="brand" href="#top" aria-label="Back to top"><img class="lg m" src="img/mark.png" alt=""><img class="lg w" src="img/word.png" alt="Paisly"></a>
+ <nav><a href="#studio">Studio</a><a href="#services">Services</a><a href="#built">Finished homes</a><a href="#work">3D designs</a><a href="#process">Process</a><a href="#consult">Consultation</a></nav>
+ <span>© <span id="yr"></span> Paisly Designs</span>
+</footer>
+
+<script>
+{
+const W=[
+['e1','Elevations','Two-storey home with rooftop pergola'],['e2','Elevations','Arched entrance with a hanging-garden balcony'],['e3','Elevations','Four-storey residence with layered balconies'],['e4','Elevations','Corner residence in terracotta and ochre'],['e5','Elevations','Villa street with landscaped frontage'],['e6','Elevations','Classical apartment block at night'],['e7','Elevations','Corner home with pergola terrace'],['e8','Elevations','Three-storey home with timber-clad balcony'],
+['r1','Residences','Living room with a marble TV wall'],['r3','Residences','Double-height living with feature staircase'],['r4','Residences','Open dining beside the stair'],['r-dining','Residences','Dining and sage-green kitchen'],['r2','Residences','Pooja room with brass bells and lotus arch'],['r5','Residences','Master bedroom with botanical panel'],['r9','Residences','Bedroom with monochrome art'],['r6','Residences',"Kids' room with bunk loft and reading tent"],['r7','Residences','Home theatre in deep red velvet'],['r8','Residences','Terrazzo bathroom with coral vanity'],['r10','Residences','Powder room in grey stone'],['r-apartment','Residences','Apartment living with open kitchen'],
+['v6','Villas','Clubhouse pool deck'],['v-garden','Villas','Garden with sculpture and water steps'],['v2','Villas','Community entrance towers'],['v3','Villas','Tree-lined villa avenue'],['v4','Villas','Pergola walk and central lawn'],['v5','Villas','Villa row with landscaped frontage'],['v1','Villas','Glass-fronted clubhouse'],['v-bedroom','Villas','Villa bedroom under a timber ceiling'],['v7','Villas','Villa bath with bamboo screen'],['v8','Villas','Stone-clad bath with sunken tub'],['v-masterplan','Villas','Layout master plan with central park'],
+['c-lobby','Commercial','Office reception with sculpted ceiling'],['c-office','Commercial','Meeting room behind a planted glass façade'],['c-cabin','Commercial',"Director's cabin with tropical arch"],['c-cafe','Commercial','Café with arched mural bays']
+].map(([s,c,t])=>({s,c,t}));
+const CATS=['Elevations','Residences','Villas','Commercial'];
+const B=[
+{t:'Prestige City, Meridian Park',loc:'Bengaluru',y:'Completed 2026',feat:true,d:'A complete apartment in warm textured plaster, tied together by ceilings that flow from room to room in ribbons of light. A carved relief of the Varanasi ghats stands beside a brass and backlit onyx pooja, the TV wall rises in soft waves, and the kitchen pairs terracotta with ivory and brass.',r:['Entrance and foyer','Living room','Pooja and dining','Kitchen','Master bedroom','Corridor'],ph:[[1,'Varanasi ghats relief wall beside the pooja room'],[2,'Living room with a wave-panelled, backlit TV wall'],[3,'Kitchen in terracotta and ivory with brass trims'],[4,'Entrance opening onto mirrored rib panels'],[5,'Foyer wardrobe with Warli-art panels under a paddy torana'],[6,'Curved sofa under flowing ribbons of ceiling light'],[7,'Pooja unit in brass and backlit onyx'],[8,'Crockery unit, pooja and lit display niches'],[9,'Dining corner with a mandala stencil wall'],[10,'Sink wall with a tall terracotta unit'],[11,'Master bedroom with upholstered bed and striped wall'],[12,'Wardrobe with arched mouldings and a glass display door'],[13,'Bedroom shelving and backlit curtain pelmet'],[14,'Corridor in textured plaster with wall washers']]},
+{t:'Duplex villa',y:'Completed 2026',d:'A double-height home finished in marble, dark timber and brass, built around a dining hall that rises two floors under a crystal chandelier.',r:['Double-height dining','Foyer and console wall','Bedrooms','Wash areas','Doors and joinery'],ph:[[57,'Double-height dining with crystal chandelier'],[44,'Dining under the chandelier'],[55,'Dining toward the garden window'],[47,'Tanjore painting above a carved console'],[59,'Brass figurines in arched wall niches'],[54,'Bedroom with a peacock mural headboard wall'],[53,'Console beside the open stair'],[46,'Wash basin niche with round mirror'],[45,'Entry passage'],[60,'Carved timber door with glass inlay']]},
+{t:'Family apartment',y:'Completed 2023',d:'A full-home interior with a different personality in every room: stone and leather for the parents, navy for the son, soft pink arches for the daughter.',r:['Master bedroom','Kids\' rooms','Study','Pooja unit','Kitchen and utility','Wardrobes'],ph:[[19,'Master bedroom with stone feature wall and leather headboard'],[0,'Master bedroom toward the wardrobes'],[1,'Study desk with curved walnut shelving'],[2,'Study corner beside the balcony door'],[4,"Boy's room in navy and grey with window seat"],[18,'Display ledge for a model motorbike'],[3,"Boy's room platform bed"],[5,'Wardrobe within an angled frame'],[12,"Girl's room with arched pink wardrobes"],[8,'Arched headboard wall with her name'],[9,'Dressing unit with round mirror'],[7,'Wardrobe passage in walnut'],[16,'Pooja unit with doors open'],[17,'Pooja unit with brass-framed glass doors'],[15,'Kitchen with teal island'],[14,'Glass-front crockery tower'],[10,'Utility kitchen']]},
+{t:'Marble-floor apartment',y:'Completed 2024',d:'Bright white kitchens with gold-trim glass, a carved-arch pooja niche and a mirror-gold ceiling over the dining table.',r:['Living and dining','Pooja niche','Kitchen','Wardrobes'],ph:[[36,'Kitchen with gold-trim glass shutters'],[41,'Open living and dining'],[39,'Dining under a mirror-gold ceiling panel'],[40,'Pooja niche with carved arch, finished'],[34,'Pooja niche during installation'],[35,'Kitchen with chimney and window'],[38,'Built-in ovens and pantry'],[37,'Tall unit beside the fridge'],[42,'Sliding wardrobe with printed glass']]},
+{t:'White-gloss apartment',y:'Completed 2024',d:'Clean high-gloss storage throughout, with a powder-blue bedroom, mandala-cut jali panels and a jali partition at the entrance.',r:['Bedrooms','TV units','Kitchen','Partitions'],ph:[[26,'Powder-blue wardrobe around the window'],[27,'TV unit with mandala jali shutter'],[24,'Bedroom wardrobe in white gloss'],[25,'Wardrobe and bay window'],[29,'Jali partition at the entrance'],[30,'Textured laminate wardrobe'],[32,'Kitchen in white with black granite'],[33,'Corridor with linear ceiling lights']]}
+].map(p=>({...p,ph:p.ph.map(([n,t])=>n==='v'?{s:'m04',v:'vid/meridian-walkthrough.mp4',c:p.t+', '+p.loc,t}:{s:(p.feat?'m':'b')+String(n).padStart(2,'0'),c:p.t+(p.loc?', '+p.loc:''),t})}));
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$('yr').textContent=new Date().getFullYear();
+
+// nav
+const menu=$('menu'),links=$('links');
+menu.onclick=()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+links.onclick=e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}};
+const secs=['studio','services','built','work','process','contact'].map(id=>$(id));
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of links.querySelectorAll('a'))a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)}},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+
+// hero
+const H=['v6','e6','r3','c-cafe','v-garden'].map(s=>W.find(w=>w.s===s));
+const stage=$('stage');
+stage.innerHTML=H.map((h,i)=>`<img src="img/${h.s}.webp" alt="${esc(h.t)}" ${i?'loading="lazy"':''}>`).join('');
+let hi=0,ht;
+const showH=i=>{hi=(i+H.length)%H.length;[...stage.children].forEach((im,k)=>im.classList.toggle('on',k===hi));$('hcap').textContent=H[hi].t;$('hcount').textContent=`${H[hi].c}, view ${hi+1} of ${H.length}`;clearTimeout(ht);ht=setTimeout(()=>showH(hi+1),7000)};
+$('hprev').onclick=()=>showH(hi-1);$('hnext').onclick=()=>showH(hi+1);
+showH(0);
+
+// finished homes
+const photos=p=>p.ph.filter(f=>!f.v).length;
+const renderB=()=>{$('projs').innerHTML=B.map((p,k)=>p.feat?`<article class="feat"><div class="ft-t"><p class="yr">${p.y} · ${p.loc} · ${photos(p)} photos${p.ph.some(f=>f.v)?' and a walkthrough video':''}</p><h3>${p.t}</h3><p>${p.d}</p><ul class="rooms">${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn solid" data-p="${k}" data-i="0">View all ${photos(p)} photos</button></div><div class="ft-m">${p.ph.slice(0,4).map((f,i)=>`<button data-p="${k}" data-i="${i}" class="${f.v?'vt':''}"><img src="img/${f.s}-t.webp" alt="${esc(f.t)}" loading="lazy">${f.v?'<span class="play"><i></i>Watch the walkthrough</span>':''}</button>`).join('')}</div></article>`:`<article class="proj"><button class="cover" data-p="${k}" data-i="0" aria-label="Open ${esc(p.t)} photos"><img src="img/${p.ph[0].s}.webp" alt="${esc(p.ph[0].t)}" loading="lazy"></button><div><p class="yr">${p.y} · ${photos(p)} photos</p><h3>${p.t}</h3><p>${p.d}</p><ul class="rooms">${p.r.map(x=>`<li>${x}</li>`).join('')}</ul><div class="strip">${p.ph.slice(1,5).map((f,i)=>`<button data-p="${k}" data-i="${i+1}"><img src="img/${f.s}-t.webp" alt="${esc(f.t)}" loading="lazy">${i===3&&p.ph.length>5?`<span class="more">+${p.ph.length-5}</span>`:''}</button>`).join('')}</div><button class="btn" data-p="${k}" data-i="0">View all ${photos(p)} photos</button></div></article>`).join('')};
+renderB();
+// walkthrough video: shown only when vid/meridian-walkthrough.mp4 is on the server
+fetch('vid/meridian-walkthrough.mp4',{method:'HEAD'}).then(r=>{if(!r.ok)return;const f=B.find(p=>p.feat);f.ph.splice(3,0,{s:'m04',v:'vid/meridian-walkthrough.mp4',c:f.t+', '+f.loc,t:'Walkthrough video'});renderB()}).catch(()=>{});
+// tally + tabs + grid
+$('tally').innerHTML=`<a href="#built"><b>${B.length}</b><span>Finished homes</span></a><a href="#built"><b>${B.reduce((n,p)=>n+photos(p),0)}</b><span>Site photos</span></a><a href="#work"><b>${W.length}</b><span>3D design views</span></a>`;
+let cat=store.get('paisly-cat')||'All',list=[],gridList=[];
+const tabs=$('tabs'),grid=$('grid');
+tabs.innerHTML=['All',...CATS].map(c=>`<button data-c="${c}">${c}<small>${c==='All'?W.length:W.filter(w=>w.c===c).length}</small></button>`).join('');
+const render=()=>{list=gridList=cat==='All'?W:W.filter(w=>w.c===cat);
+ for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.c===cat);
+ grid.innerHTML=gridList.map((w,i)=>`<button class="tile" data-i="${i}"><div class="im"><img src="img/${w.s}-t.webp" alt="${esc(w.t)}" loading="lazy"></div><div class="c"><span>${esc(w.t)}</span><span>${w.c}</span></div></button>`).join('')};
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;store.set('paisly-cat',cat);render()};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();cat=g.dataset.go;store.set('paisly-cat',cat);render();$('work').scrollIntoView()});
+render();
+
+// lightbox
+const lb=$('lb'),track=$('track');let li=0,play=null;
+const setCap=()=>{const w=list[li];$('lbn').textContent=`${li+1} / ${list.length}`;$('lbt').textContent=w.t;$('lbk').textContent=w.c};
+const go=(i,smooth=true)=>{track.querySelectorAll('video').forEach(v=>v.pause());li=(i+list.length)%list.length;track.children[li].scrollIntoView({behavior:smooth?'smooth':'instant',inline:'center',block:'nearest'});setCap()};
+const stopPlay=()=>{clearInterval(play);play=null;$('lbplay').textContent='Play';$('lbplay').setAttribute('aria-pressed',false)};
+const openLB=(arr,i)=>{list=arr;track.innerHTML=list.map(w=>`<figure>${w.v?`<video src="${w.v}" poster="img/${w.s}.webp" controls playsinline preload="none"></video>`:`<img src="img/${w.s}.webp" alt="${esc(w.t)}" loading="lazy">`}</figure>`).join('');
+ lb.showModal?lb.showModal():lb.setAttribute('open','');document.body.style.overflow='hidden';requestAnimationFrame(()=>go(i,false))};
+grid.onclick=e=>{const t=e.target.closest('.tile');if(t)openLB(gridList,+t.dataset.i)};
+$('projs').onclick=e=>{const t=e.target.closest('[data-p]');if(t)openLB(B[+t.dataset.p].ph,+t.dataset.i)};
+const pauseV=()=>track.querySelectorAll('video').forEach(v=>v.pause());
+const close=()=>{stopPlay();pauseV();lb.close?lb.close():lb.removeAttribute('open');document.body.style.overflow=''};
+$('lbc').onclick=close;lb.addEventListener('close',()=>{stopPlay();pauseV();document.body.style.overflow=''});
+$('lbp').onclick=()=>{stopPlay();go(li-1)};$('lbx').onclick=()=>{stopPlay();go(li+1)};
+$('lbplay').onclick=()=>{if(play)return stopPlay();play=setInterval(()=>go(li+1),3000);$('lbplay').textContent='Pause';$('lbplay').setAttribute('aria-pressed',true)};
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('lbx').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('lbp').click()}});
+let sct;track.addEventListener('scroll',()=>{clearTimeout(sct);sct=setTimeout(()=>{const n=Math.round(track.scrollLeft/track.clientWidth);if(n!==li&&list[n]){li=n;setCap()}},90)});
+
+// process
+const P=[
+['Conversation','r-dining','We meet at your site or at the studio and listen first: how you live or work, what has to change, the budget and the date you need it by.',['Your wish list and must-keeps','Budget range and timeline','A first look at the space or plot']],
+['Brief and measure','v-masterplan','We survey and measure the site, then write it all down as a brief you can check line by line before design begins.',['Site visit and measured survey','Written design brief','Space plan options']],
+['Concept and 3D','r3','Mood, materials and layout come together in photoreal 3D views, so you can walk through each room and ask for changes while they are still free to make.',['Material and colour palette','Photoreal 3D views of every room','Revisions until you sign off']],
+['Working drawings','e3','Approved designs become a full drawing set that a contractor can price and build from without guessing.',['Elevations and floor plans','Ceiling, lighting and electrical layouts','Joinery and furniture details']],
+['On site to handover','v6','We stay with the project on site so what gets built matches what you approved, through to styling and handover.',['Site visits at key stages','Quality checks against the drawings','Final styling and handover']]
+];
+let pi=0;const route=$('route');
+route.insertAdjacentHTML('beforeend',P.map((p,i)=>`<button class="st" role="tab" id="st${i}" aria-controls="panel"><i>${i+1}</i>${p[0]}</button>`).join(''));
+const showP=i=>{pi=i;const p=P[i];
+ [...route.querySelectorAll('.st')].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.classList.toggle('done',k<i);b.tabIndex=k===i?0:-1});
+ $('fill').style.width=`${i/(P.length-1)*80}%`;
+ $('panel').setAttribute('aria-labelledby','st'+i);
+ $('panel').innerHTML=`<img src="img/${p[1]}-t.webp" alt="" loading="lazy"><div><p class="ref">Stage ${i+1} of ${P.length}</p><h3>${p[0]}</h3><p>${p[2]}</p><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`};
+route.onclick=e=>{const b=e.target.closest('.st');if(b)showP([...route.querySelectorAll('.st')].indexOf(b))};
+route.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(pi+(e.key==='ArrowRight'?1:-1)+P.length)%P.length;showP(n);$('st'+n).focus()}};
+showP(0);
+
+// consultation
+const TYPES=['2 BHK','3 BHK','4 BHK','Villa','Independent house','Office or commercial'];
+const ROOMS=['Living','Dining','Kitchen','Master bedroom','Kids\' room','Guest bedroom','Pooja room','Bathrooms','Home theatre','Balcony','Elevation'];
+const PEEK={'2 BHK':'r-apartment','3 BHK':'r4','4 BHK':'r3','Villa':'v5','Independent house':'e1','Office or commercial':'c-lobby'};
+$('type').innerHTML=TYPES.map((t,i)=>`<label><input type="radio" name="type" id="type${i}" value="${t}"><span>${t}</span></label>`).join('');
+$('rooms').innerHTML=ROOMS.map((t,i)=>`<label><input type="checkbox" name="rooms" id="room${i}" value="${t}"><span>${t}</span></label>`).join('');
+const form=$('form'),fs=[...form.querySelectorAll('fieldset')];let step=0;
+const val=()=>{const d=new FormData(form);return{name:(d.get('name')||'').trim(),mobile:(d.get('mobile')||'').trim(),email:(d.get('email')||'').trim(),city:(d.get('city')||'').trim(),type:d.get('type')||'',rooms:d.getAll('rooms'),budget:d.get('budget')||'',poss:d.get('poss')||'',apt:(d.get('apt')||'').trim(),notes:(d.get('notes')||'').trim()}};
+const ROWS=[['Name','name'],['Mobile','mobile'],['Email','email'],['City','city'],['Space','type'],['Rooms','rooms'],['Budget','budget'],['Possession','poss'],['Project','apt']];
+const summary=()=>{const v=val();
+ $('sum').innerHTML=ROWS.map(([l,k])=>{let x=k==='rooms'?v.rooms.join(', '):v[k];if(k==='mobile'&&x)x='+91 '+x;return`<dt>${l}</dt><dd class="${x?'':'no'}">${x?esc(x):'Not yet'}</dd>`}).join('');
+ const pk=PEEK[v.type];if(pk)$('peek').src=`img/${pk}-t.webp`;
+ store.set('paisly-brief',v);return v};
+const restore=()=>{const v=store.get('paisly-brief');if(!v)return;
+ for(const k of ['name','mobile','email','city','budget','poss','apt','notes'])if(v[k])form.elements[k].value=v[k];
+ if(v.type)for(const r of form.querySelectorAll('[name=type]'))r.checked=r.value===v.type;
+ for(const c of form.querySelectorAll('[name=rooms]'))c.checked=(v.rooms||[]).includes(c.value)};
+const RULES=[{name:v=>v.name.length>1||'Please enter your name.',mobile:v=>/^[6-9]\d{9}$/.test(v.mobile)||'Enter a 10-digit mobile number.',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)||'Enter a valid email address.',city:v=>v.city.length>1||'Please enter your city.'},
+ {type:v=>!!v.type||'Choose the type of space.',budget:v=>!!v.budget||'Choose a budget range.',poss:v=>!!v.poss||'Choose a possession timeline.',apt:v=>v.apt.length>0||'Enter the apartment or project name.'},{}];
+const check=s=>{const v=val();let first=null;for(const[k,f]of Object.entries(RULES[s])){const r=f(v),el=$('e-'+k);el.textContent=r===true?'':r;if(r!==true&&!first)first=k}
+ if(first){const t=first==='type'?$('type0'):$(first==='poss'?'poss':first);t&&t.focus()}return!first};
+const setStep=s=>{step=s;fs.forEach((f,i)=>f.hidden=i!==s);
+ [...$('steps').children].forEach((x,i)=>{x.className=i===s?'on':i<s?'ok':''});
+ $('back').hidden=s===0;$('next').textContent=s===2?'Confirm brief':'Continue'};
+form.addEventListener('input',e=>{summary();const el=$('e-'+e.target.name);if(el&&el.textContent){const r=RULES[step][e.target.name];if(r&&r(val())===true)el.textContent=''}});
+form.addEventListener('change',summary);
+$('mobile').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+$('back').onclick=()=>setStep(step-1);
+let text='';
+form.onsubmit=e=>{e.preventDefault();if(!check(step))return;if(step<2)return setStep(step+1);
+ const v=summary();
+ text=`Hello Paisly, I'd like a design consultation.\n\nName: ${v.name}\nMobile: +91 ${v.mobile}\nEmail: ${v.email}\nCity: ${v.city}\nSpace: ${v.type}\nRooms: ${v.rooms.join(', ')||'To discuss'}\nBudget: ${v.budget}\nPossession: ${v.poss}\nProject: ${v.apt}`+(v.notes?`\nNotes: ${v.notes}`:'');
+ $('wa').href='https://wa.me/919133566633?text='+encodeURIComponent(text);
+ form.hidden=true;$('steps').hidden=true;$('done').hidden=false;$('done').scrollIntoView({block:'nearest'})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('copied').textContent='Brief copied.'}catch(e){$('copied').textContent='Copy was blocked here. Use Send on WhatsApp instead.'}};
+$('again').onclick=()=>{form.reset();store.set('paisly-brief',null);for(const el of form.querySelectorAll('.err'))el.textContent='';summary();form.hidden=false;$('steps').hidden=false;$('done').hidden=true;$('copied').textContent='';setStep(0)};
+restore();summary();setStep(0);
+}
+</script>
+<style>
+.theme{width:44px;height:44px;flex:none;border:1px solid var(--rule);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+.theme:hover{border-color:var(--ink)}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--brass);transform-origin:0 50%;transform:scaleX(0);z-index:40;pointer-events:none}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:#1f7a52;color:#fff;font:500 15px Jost;text-decoration:none;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
+.wa:hover{transform:translateY(-2px)}.wa svg{width:22px;height:22px;fill:#fff}
+@media(max-width:520px){.wa span{display:none}.wa{padding:0 15px}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<a class="wa" href="https://wa.me/919133566633" target="_blank" rel="noopener" aria-label="Chat with the studio on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span>Chat with us</span></a>
+<script>
+{
+const $=id=>document.getElementById(id);
+// theme toggle, remembered on this device
+const root=document.documentElement,saved=localStorage.getItem('paisly-theme');
+if(saved)root.dataset.theme=saved;
+$('theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('paisly-theme',root.dataset.theme)}catch(e){}};
+// scroll progress
+const prog=$('prog');addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/((h.scrollHeight-h.clientHeight)||1)})`},{passive:true});
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.band h2,.card,.proj,.feat,.panel,.q,.jv,.tally').forEach(el=>{el.classList.add('rv');io.observe(el)});
+
+// style finder
+const S={
+ warm:{n:'Warm minimal',d:'Textured plaster, soft curves and ribbons of hidden light. Calm, quiet and easy to live with.',im:['m06','m02','m11']},
+ heritage:{n:'Indian heritage',d:'Carved reliefs, brass, Tanjore art and a pooja that is the heart of the home, done with a modern hand.',im:['m07','b47','r2']},
+ luxe:{n:'Modern luxe',d:'Marble, dark stone, brass inlays and double-height drama for homes that love to host.',im:['r3','b57','r1']},
+ resort:{n:'Tropical resort',d:'Timber ceilings, rattan, stone and plants. A home that feels like a holiday every evening.',im:['v-bedroom','v8','c-cabin']},
+ play:{n:'Playful colour',d:'Terrazzo, coral, teal and rooms full of character, especially for kids and cafés.',im:['r6','r8','c-cafe']}
+};
+const Q=[
+ ['What do you notice first in a room?',[['The light','warm'],['The craft and art','heritage'],['The materials','luxe'],['The plants and view','resort'],['The colour','play']]],
+ ['Pick a palette',[['Ivory and sand','warm'],['Brass and deep red','heritage'],['Black marble and gold','luxe'],['Timber and green','resort'],['Coral and teal','play']]],
+ ['How should guests feel when they walk in?',[['Calm','warm'],['Blessed and welcomed','heritage'],['Impressed','luxe'],['On holiday','resort'],['Delighted','play']]]
+];
+const quiz=$('quiz');let step=0,score={};
+const ask=()=>{const [q,o]=Q[step];quiz.innerHTML=`<div class="bar2"><i style="width:${step/Q.length*100}%"></i></div><p class="ref">Question ${step+1} of ${Q.length}</p><h3>${q}</h3><div class="opts">${o.map(([t,k])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`};
+const result=()=>{const k=Object.keys(S).reduce((a,b)=>(score[b]||0)>(score[a]||0)?b:a);const s=S[k];
+ quiz.innerHTML=`<div class="bar2"><i style="width:100%"></i></div><div class="res"><p class="ref">Your match</p><h3>${s.n}</h3><p>${s.d}</p><div class="trio">${s.im.map(i=>`<img src="img/${i}-t.webp" alt="${s.n} example from the Paisly portfolio" loading="lazy">`).join('')}</div><div class="acts"><button class="btn solid" id="useStyle">Add to my consultation brief</button><button class="btn" id="redo">Try again</button></div></div>`;
+ $('redo').onclick=()=>{step=0;score={};ask()};
+ $('useStyle').onclick=()=>{const n=$('notes');const line='Preferred style: '+s.n;n.value=n.value.includes('Preferred style:')?n.value.replace(/Preferred style:.*/,line):(line+(n.value?'\n'+n.value:''));n.dispatchEvent(new Event('input',{bubbles:true}));$('consult').scrollIntoView({behavior:'smooth'})}};
+quiz.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;score[b.dataset.k]=(score[b.dataset.k]||0)+1;step++;step<Q.length?ask():result()};
+ask();
+
+// site to finished
+const jimgs=$('jv').querySelectorAll('img'),jb=document.querySelectorAll('[data-j]');
+jb.forEach(b=>b.onclick=()=>{const f=b.dataset.j==='1';jimgs[0].classList.toggle('off',f);jimgs[1].classList.toggle('off',!f);$('jtag').textContent=f?'Finished':'During installation';jb.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+}
+</script>
 </body>
 </html>
