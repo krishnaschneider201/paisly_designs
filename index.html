@@ -672,7 +672,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
     <fieldset data-step="0">
      <div class="f">
       <div class="full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
-      <div><label for="mobile">Mobile number</label><div class="pre"><span>+91</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" maxlength="10" required></div><div class="err" id="e-mobile"></div></div>
+      <div><label for="mobile">Mobile number</label><div class="pre"><span>+91</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" required></div><div class="err" id="e-mobile"></div></div>
       <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
       <div class="full"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><div class="err" id="e-city"></div></div>
      </div>
@@ -980,7 +980,8 @@ const setStep=s=>{step=s;fs.forEach((f,i)=>f.hidden=i!==s);
  $('back').hidden=s===0;$('next').textContent=s===2?'Confirm brief':'Continue'};
 form.addEventListener('input',e=>{summary();const el=$('e-'+e.target.name);if(el&&el.textContent){const r=RULES[step][e.target.name];if(r&&r(val())===true)el.textContent=''}});
 form.addEventListener('change',summary);
-$('mobile').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+// accepts pasted numbers such as +91 98765 43210 or 098765-43210
+$('mobile').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(d.length>10&&d.startsWith('91'))d=d.slice(2);if(d.length>10&&d.startsWith('0'))d=d.slice(1);e.target.value=d.slice(0,10)});
 $('back').onclick=()=>setStep(step-1);
 let text='';
 form.onsubmit=e=>{e.preventDefault();if(!check(step))return;if(step<2)return setStep(step+1);
