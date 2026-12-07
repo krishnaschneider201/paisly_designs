@@ -11,6 +11,7 @@ The studio's architecture and interior design website. It is a single static pag
 - **From site to finished:** one pooja niche shown during installation and after handover
 - **Process:** an interactive five-stage project timeline
 - **Consultation form:** three steps that build a brief and send it to the studio on WhatsApp
+- **Cinematic effects:** an opening logo sequence that plays once per visit, slow camera moves across the hero renders, a title that rises in word by word, images that wipe into view, parallax depth on scroll, a full-screen scene break and a soft film grain. Visitors whose devices ask for reduced motion get the page without these animations.
 - A light/dark mode switch, a scroll progress bar, a floating WhatsApp button and animations as sections scroll into view
 
 ## Images

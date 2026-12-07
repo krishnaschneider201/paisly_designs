@@ -148,6 +148,13 @@ a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
  </div>
 </section>
 
+<section class="scene" id="scene" aria-label="Studio statement">
+ <div class="scene-bg"><img src="img/v-garden.webp" alt="" loading="lazy"></div>
+ <div class="scene-tx">
+  <p class="ref">Paisly Designs</p>
+  <p class="scene-q">Every space tells a story.<br><em>We design yours.</em></p>
+ </div>
+</section>
 <style>
 .built h2{margin-bottom:10px}.built .intro{color:var(--mute);margin-bottom:40px}
 .proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.5vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--rule);align-items:start}
@@ -618,6 +625,97 @@ ask();
 // site to finished
 const jimgs=$('jv').querySelectorAll('img'),jb=document.querySelectorAll('[data-j]');
 jb.forEach(b=>b.onclick=()=>{const f=b.dataset.j==='1';jimgs[0].classList.toggle('off',f);jimgs[1].classList.toggle('off',!f);$('jtag').textContent=f?'Finished':'During installation';jb.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+}
+</script>
+<style>
+/* ---------- cinematic layer ---------- */
+/* opening title sequence */
+.opening{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+.opening::before,.opening::after{content:"";position:absolute;left:0;right:0;height:50%;background:#0f1413;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+.opening::before{top:0}.opening::after{bottom:0}
+.opening .ib{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;transition:opacity .5s}
+.opening .ib img{filter:invert(1)}
+.opening .im{width:86px;opacity:0;transform:scale(.85);animation:introMark 1.1s .1s ease-out forwards}
+.opening .iw{width:150px;clip-path:inset(0 100% 0 0);animation:introWord 1s .7s cubic-bezier(.6,0,.2,1) forwards}
+.opening .il{width:0;height:1px;background:#d4a955;animation:introLine .9s 1.1s ease forwards}
+@keyframes introMark{to{opacity:1;transform:none}}
+@keyframes introWord{to{clip-path:inset(0 0 0 0)}}
+@keyframes introLine{to{width:150px}}
+.opening.go .ib{opacity:0}
+.opening.go::before{transform:translateY(-100%)}.opening.go::after{transform:translateY(100%)}
+/* hero: alternating slow camera moves, a soft vignette and rising title */
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 60% 45%,transparent 45%,rgba(0,0,0,.38));pointer-events:none}
+.stage img.on:nth-child(5n+1){animation:camA 9s ease-out forwards}
+.stage img.on:nth-child(5n+2){animation:camB 9s ease-out forwards}
+.stage img.on:nth-child(5n+3){animation:camC 9s ease-out forwards}
+.stage img.on:nth-child(5n+4){animation:camD 9s ease-out forwards}
+.stage img.on:nth-child(5n){animation:camB 9s ease-out forwards}
+@keyframes camA{from{transform:scale(1.14) translate(2%,1%)}to{transform:scale(1.02) translate(0,0)}}
+@keyframes camB{from{transform:scale(1.02) translate(-1%,0)}to{transform:scale(1.12) translate(1.5%,-1%)}}
+@keyframes camC{from{transform:scale(1.12) translate(-2%,-1%)}to{transform:scale(1.03) translate(1%,0)}}
+@keyframes camD{from{transform:scale(1.04) translate(0,1.5%)}to{transform:scale(1.13) translate(0,-1.5%)}}
+.tb h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.tb h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.cine-on .tb h1 .w>span{transform:none}
+.tb{opacity:0;transform:translateY(18px);transition:opacity 1s .2s,transform 1s .2s}
+.cine-on .tb{opacity:1;transform:none}
+/* image wipe reveals */
+.wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.77,0,.18,1)}
+.wipe img{transform:scale(1.15);transition:transform 2s cubic-bezier(.2,.7,.1,1)}
+.wipe.in{clip-path:inset(0 0 0 0)}.wipe.in img{transform:none}
+/* parallax */
+.px{will-change:transform}
+/* full-screen scene break */
+.scene{position:relative;height:86svh;min-height:480px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#f6f1e8;background:#0f1413}
+.scene-bg{position:absolute;inset:-12% 0;}
+.scene-bg img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,19,.55),rgba(15,20,19,.15) 40%,rgba(15,20,19,.6))}
+.scene-tx{position:relative;z-index:1;padding:0 6vw}
+.scene .ref{color:#d4a955;letter-spacing:.3em;text-transform:uppercase;font-size:12px}
+.scene-q{font:500 clamp(40px,7vw,96px)/1.02 "Cormorant Garamond",serif;margin:14px auto 0;max-width:16ch}
+.scene-q em{color:#e8c77f}
+.scene-q .ln{display:block;opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.2s,transform 1.2s,filter 1.2s}
+.scene.in .scene-q .ln{opacity:1;transform:none;filter:none}
+.scene.in .scene-q .ln:nth-child(2){transition-delay:.35s}
+/* subtle film grain over the hero and scene */
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){
+ .opening{display:none}.tb,.tb h1 .w>span,.scene-q .ln{opacity:1!important;transform:none!important;filter:none!important}
+ .wipe{clip-path:none}.wipe img{transform:none}
+}
+</style>
+<div class="opening" id="opening" aria-hidden="true"><div class="ib"><img class="im" src="img/mark.png" alt=""><img class="iw" src="img/word.png" alt=""><span class="il"></span></div></div>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+// split hero title into words that rise in
+const h1=document.querySelector('.tb h1');
+h1.innerHTML=h1.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w"><span style="transition-delay:${.35+i*.08}s">${w}</span></span>`).join(' ');
+// grain on hero and scene
+document.querySelectorAll('.stage,.scene').forEach(el=>el.insertAdjacentHTML('beforeend','<div class="grain"></div>'));
+// scene lines
+const q=document.querySelector('.scene-q');q.innerHTML=q.innerHTML.split('<br>').map(l=>`<span class="ln">${l}</span>`).join('');
+// opening sequence, once per visit
+const intro=document.getElementById('opening');
+const start=()=>root.classList.add('cine-on');
+if(reduce||sessionStorage.getItem('paisly-intro')){intro.remove();start()}
+else{try{sessionStorage.setItem('paisly-intro','1')}catch(e){}
+ setTimeout(()=>{intro.classList.add('go');start()},2100);setTimeout(()=>intro.remove(),3400)}
+// wipe reveals on key imagery
+const wi=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');wi.unobserve(e.target)}}),{threshold:.2});
+const addWipes=()=>document.querySelectorAll('.studio figure,.proj .cover,.ft-m button,.vm .wrap>div:first-child,.panel img').forEach(el=>{if(el.classList.contains('wipe'))return;
+ const t=el.tagName==='IMG'?el.parentElement:el;if(reduce)return;t.classList.add('wipe');wi.observe(t)});
+addWipes();new MutationObserver(addWipes).observe(document.getElementById('projs'),{childList:true});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');so.unobserve(e.target)}}),{threshold:.35});
+so.observe(document.getElementById('scene'));
+// parallax
+if(!reduce){
+ const items=[...document.querySelectorAll('.scene-bg,.studio figure img,.vm img,.jv')].map(el=>({el,k:el.classList.contains('scene-bg')?.18:.06}));
+ items.forEach(i=>i.el.classList.add('px'));
+ let tick=false;
+ const run=()=>{const vh=innerHeight;for(const{el,k}of items){const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;el.style.transform=`translate3d(0,${((r.top+r.height/2)-vh/2)*-k}px,0)`}tick=false};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});run();
+}
 }
 </script>
 </body>
