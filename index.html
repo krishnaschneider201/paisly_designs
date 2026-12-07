@@ -108,12 +108,16 @@ p{margin:0 0 1em}
 .ctl{display:flex;gap:8px;align-items:center}
 .ctl button{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;font-size:20px;transition:background .3s}
 .ctl button:hover{background:rgba(255,255,255,.12)}
+.ctl .wtb{width:auto;border-radius:999px;padding:0 20px 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;background:rgba(10,9,8,.35);backdrop-filter:blur(6px)}
+.ctl .wtb i{width:34px;height:34px;border-radius:50%;background:#e2c48a;color:#14110d;display:grid;place-items:center;font-style:normal;font-size:12px}
+.ctl .wtb[hidden]{display:none}
+@media(max-width:480px){.ctl .wtb{padding:0 8px}.ctl .wtb span{display:none}}
 .hbar{position:absolute;left:0;bottom:0;height:2px;background:#e2c48a;z-index:3;width:0}
 .hbar.run{animation:hb 7s linear forwards}@keyframes hb{to{width:100%}}
 .scue{position:absolute;right:max(4vw,18px);top:50%;z-index:2;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#d9d2c6;display:flex;align-items:center;gap:14px;text-decoration:none}
 .scue::after{content:"";width:1px;height:70px;background:linear-gradient(#e2c48a,transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:860px){.hrow{grid-template-columns:1fr auto}.hrow p{grid-column:1/-1}.scue{display:none}}
+@media(max-width:860px){.tb{padding-bottom:92px}.hrow{grid-template-columns:1fr auto}.hrow p{grid-column:1/-1}.scue{display:none}}
 
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;white-space:nowrap}
@@ -522,7 +526,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   <div class="hrow">
    <p>Every picture here is a finished home we built, photographed on site. Paisly plans homes, villas and workplaces from the elevation to the last fitting, shows you each room in 3D first, then builds it to match.</p>
    <div class="cell" aria-live="polite"><span class="ref" id="hcount">01 / 06</span><b id="hcap"></b></div>
-   <div class="ctl"><button id="hprev" aria-label="Previous view">←</button><button id="hnext" aria-label="Next view">→</button></div>
+   <div class="ctl"><button class="wtb" id="hwalk" aria-label="Play the Meridian Park walkthrough video" hidden><i aria-hidden="true">▶</i><span>Walkthrough</span></button><button id="hprev" aria-label="Previous view">←</button><button id="hnext" aria-label="Next view">→</button></div>
   </div>
  </div>
  <div class="hbar" id="hbar"></div>
@@ -838,15 +842,14 @@ const tall=matchMedia('(max-aspect-ratio:1/1)').matches,hf=tall?'hero-v':'hero';
 // Meridian Park and the duplex villa only; wide screens pair tall photos side by side, as the film does
 const projOf=s=>{const p=B.find(p=>p.ph.some(f=>f.s===s));return p?(p.feat?'Meridian Park, Bengaluru':p.t):''};
 const one=s=>{const w=ALL.find(w=>w.s===s);return{s,t:w.t,a:w.a,p:projOf(s)}};
-const H=tall?['m02','b44','m01','b55','m03','b54','m08','mp-krishna-built'].map(one):[
+const H=tall?['b44','m01','mp-krishna-built','b55','m07','b54','m08','m03'].map(one):[
  one('b57'),
- {s:'m02',t:'Wave-panelled TV wall and a curved sofa',a:'Living room',p:'Meridian Park, Bengaluru'},
- {s:'b44',t:'Dining under the crystal chandelier',a:'Dining',p:'Duplex villa'},
  {s:'m01',t:'Varanasi ghats relief beside the backlit pooja',a:'Pooja room',p:'Meridian Park, Bengaluru'},
+ {s:'b44',t:'Dining under the crystal chandelier',a:'Dining',p:'Duplex villa'},
+ {s:'m11',t:'Master bedroom and the Radha-Krishna mural wardrobe',a:'Bedroom',p:'Meridian Park, Bengaluru'},
  one('b47'),
  {s:'m03',t:'Terracotta and ivory kitchen with brass trims',a:'Kitchen',p:'Meridian Park, Bengaluru'},
- {s:'m11',t:'Master bedroom and the Radha-Krishna mural wardrobe',a:'Bedroom',p:'Meridian Park, Bengaluru'},
- {s:'m08',t:'Lit display niches and the foyer passage',a:'Dining and foyer',p:'Meridian Park, Bengaluru'}];
+ {s:'b54',t:'Peacock mural bedroom and lit display niches',a:'Bedroom and dining',p:'Duplex villa and Meridian Park'}];
 const SEG=3.8,LEAD=.4; // each photo's slot in vid/hero.mp4 (seconds)
 const stage=$('stage');
 stage.innerHTML=(reduce?'':`<video id="hvid" muted loop playsinline preload="auto" poster="img/${H[0].s}.webp" aria-hidden="true"><source src="vid/${hf}.webm" type="video/webm"><source src="vid/${hf}.mp4" type="video/mp4"></video>`)+H.map((h,i)=>`<img src="img/${h.s}.webp" alt="${esc(h.t)}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('');
@@ -880,7 +883,7 @@ const renderB=()=>{
  document.dispatchEvent(new Event('paisly:b'))};
 renderB();
 // walkthrough video: shown only when vid/meridian-walkthrough.mp4 is on the server
-fetch('vid/meridian-walkthrough.mp4',{method:'HEAD'}).then(r=>{if(!r.ok)return;const f=B.find(p=>p.feat);f.ph.splice(3,0,{s:'m04',v:'vid/meridian-walkthrough.mp4',c:f.t+', '+f.loc,t:'Walkthrough video',a:'Walkthrough',k:f.t+' · Video'});renderB()}).catch(()=>{});
+fetch('vid/meridian-walkthrough.mp4',{method:'HEAD'}).then(r=>{if(!r.ok)return;const f=B.find(p=>p.feat);f.ph.splice(3,0,{s:'m04',v:'vid/meridian-walkthrough.mp4',c:f.t+', '+f.loc,t:'Walkthrough video',a:'Walkthrough',k:f.t+' · Video'});renderB();const w=$('hwalk');w.hidden=false;w.onclick=()=>openLB(f.ph,3)}).catch(()=>{});
 
 // horizontal pinned gallery
 const hz=$('hz'),hzr=$('hzr'),pinOn=()=>!reduce&&innerWidth>860;
