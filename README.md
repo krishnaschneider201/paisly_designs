@@ -4,7 +4,8 @@ The studio's architecture and interior design website. It is a single static pag
 
 ## What's on the page
 
-- **Real work first:** the hero slideshow shows finished homes photographed on site, and the finished homes and the 3D vs real comparison come straight after it
+- **Opening film:** the page opens on a slow, looping film of finished homes photographed on site (`vid/hero.mp4`, and a vertical `vid/hero-v.mp4` for phones), with captions that follow each room. The page always opens at the top.
+- **Real work first:** the finished homes and the 3D vs real comparison come straight after it
 - A dark editorial design: full-screen hero slideshow, oversized serif headings, a services marquee, a studio statement that lights up word by word as you scroll, service rows with a hover image preview, and a custom cursor on desktop
 - **Finished homes:** the featured project scrolls sideways in a pinned gallery, and the other four projects have a large cover photo and a strip of every photo
 - **Every image is labelled with its room** (Living, Kitchen, Pooja room and so on), and keeps its true shape: portrait photos stay tall, landscape ones stay wide
@@ -12,7 +13,7 @@ The studio's architecture and interior design website. It is a single static pag
 - **3D vs real:** drag a line across one picture to compare a room's 3D design with the finished room (six rooms, also works with arrow keys and touch)
 - **Stage by stage:** follow a room from the bare flat, through its 3D design, to handover day
 - **Project locations:** a map of India with pins for Bengaluru, Vijayawada, Rajahmundry, Kakinada, Amalapuram and Visakhapatnam
-- **Finished homes:** 57 real site photos from five completed projects, with a full-screen photo viewer
+- **Finished homes:** 48 real site photos from five completed projects, with a full-screen photo viewer
 - **Design phase:** 44 3D renders that visitors can filter by Meridian Park, Elevations, Residences, Villas or Commercial
 - **Style finder:** three quick questions that match the visitor to a style from the portfolio and add it to their consultation brief
 - **Process:** an interactive five-stage project timeline
@@ -25,6 +26,10 @@ The studio's architecture and interior design website. It is a single static pag
 ## Images
 
 The `img/` folder holds every image. Each `name.webp` is the full-size image and `name-t.webp` is a smaller preview.
+
+## Opening film
+
+The opening film is made from the site photos with ffmpeg: each photo gets a slow camera move and a crossfade, 3.8 seconds per photo. The photo lists are `H` in `index.html`; if you change them, remake the film in the same order. Each film comes as WebM and MP4.
 
 ## Walkthrough video
 
