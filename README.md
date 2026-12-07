@@ -4,15 +4,17 @@ The studio's architecture and interior design website. It is a single static pag
 
 ## What's on the page
 
+- **Real work first:** the hero slideshow shows finished homes photographed on site, and the finished homes and the 3D vs real comparison come straight after it
 - A dark editorial design: full-screen hero slideshow, oversized serif headings, a services marquee, a studio statement that lights up word by word as you scroll, service rows with a hover image preview, and a custom cursor on desktop
 - **Finished homes:** the featured project scrolls sideways in a pinned gallery, and the other four projects have a large cover photo and a strip of every photo
 - **Every image is labelled with its room** (Living, Kitchen, Pooja room and so on), and keeps its true shape: portrait photos stay tall, landscape ones stay wide
 - **Browse by room:** 15 room types, each opening every matching site photo and 3D design
-- **Project locations:** a map of India with a pin for each project whose city is known
-- **Finished homes:** real site photos from five completed projects, with a full-screen photo viewer
-- **Design phase:** 35 3D renders that visitors can filter by Elevations, Residences, Villas or Commercial
+- **3D vs real:** drag a line across one picture to compare a room's 3D design with the finished room (six rooms, also works with arrow keys and touch)
+- **Stage by stage:** follow a room from the bare flat, through its 3D design, to handover day
+- **Project locations:** a map of India with pins for Bengaluru, Vijayawada, Rajahmundry, Kakinada, Amalapuram and Visakhapatnam
+- **Finished homes:** 57 real site photos from five completed projects, with a full-screen photo viewer
+- **Design phase:** 44 3D renders that visitors can filter by Meridian Park, Elevations, Residences, Villas or Commercial
 - **Style finder:** three quick questions that match the visitor to a style from the portfolio and add it to their consultation brief
-- **From site to finished:** one pooja niche shown during installation and after handover
 - **Process:** an interactive five-stage project timeline
 - **Consultation form:** three steps that build a brief and send it to the studio on WhatsApp
 - **Cinematic effects:** an opening logo sequence that plays once per visit, slow camera moves across the hero renders, a title that rises in word by word, images that wipe into view, parallax depth on scroll, a full-screen scene break and a soft film grain. Visitors whose devices ask for reduced motion get the page without these animations.
@@ -30,12 +32,16 @@ The Meridian Park walkthrough video is not in this repository, because it was to
 
 ## Project locations
 
-Pins on the India map come from the `LOC` list in `index.html`. Each line gives a project's name, then its city and state, latitude and longitude:
+Cities on the India map come from the `CITIES` list in `index.html`: city, state, latitude, longitude, which side its label sits on, and its label row. To tie a finished project to a city, add it to the `LOC` list:
 
 ```js
-const LOC={'Prestige City, Meridian Park':['Bengaluru, Karnataka',12.9716,77.5946]};
+const LOC={'Prestige City, Meridian Park':'Bengaluru'};
 ```
 
-Add a line for each finished project whose city you know, and its pin, its place in the photo captions and its entry in the list beside the map appear automatically.
+Its city then shows in the photo captions and in the list beside the map.
+
+## 3D vs real
+
+The rooms in the comparison come from the `PAIRS` list, and the stage-by-stage rooms from the `STORY` list, both in `index.html`. Each pair names the 3D image and the finished photo, so adding a room is one line.
 
 The map outline (`img/india.svg`) is from [@svg-maps/india](https://github.com/VictorCazanave/svg-maps) by Victor Cazanave, licensed CC BY 4.0.
