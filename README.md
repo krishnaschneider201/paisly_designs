@@ -12,7 +12,7 @@ The studio's architecture and interior design website. It is a single static pag
 - **Browse by room:** 15 room types, each opening every matching site photo and 3D design
 - **3D vs real:** drag a line across one picture to compare a room's 3D design with the finished room (six rooms, also works with arrow keys and touch)
 - **Stage by stage:** follow a room from the bare flat, through its 3D design, to handover day
-- **Project locations:** a map of India with pins for Bengaluru, Vijayawada, Rajahmundry, Kakinada, Amalapuram and Visakhapatnam
+- **Project locations:** a map of India with pins for Bengaluru, Hyderabad, Vijayawada, Rajahmundry, Kakinada, Amalapuram and Visakhapatnam
 - **Finished homes:** 48 real site photos from five completed projects, with a full-screen photo viewer
 - **Design phase:** 44 3D renders that visitors can filter by Meridian Park, Elevations, Residences, Villas or Commercial
 - **Style finder:** three quick questions that match the visitor to a style from the portfolio and add it to their consultation brief

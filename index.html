@@ -611,7 +611,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   <div>
    <p class="eyebrow"><b>05</b> Where we work</p>
    <h2>Project <em>locations</em></h2>
-   <p class="lead">Paisly designs homes and projects across Karnataka and Andhra Pradesh, from Bengaluru to the Godavari delta and Visakhapatnam.</p>
+   <p class="lead">Paisly designs homes and projects across Karnataka, Telangana and Andhra Pradesh, from Bengaluru and Hyderabad to the Godavari delta and Visakhapatnam.</p>
    <ul class="places" id="places"></ul>
    <p class="ref mapcred">Map of India: @svg-maps/india by Victor Cazanave, CC BY 4.0</p>
   </div>
@@ -810,7 +810,7 @@ const frame=(s,alt,full,extra='')=>`<div class="frame" style="aspect-ratio:${ar(
 W.sort((a,b)=>!!b.p-!!a.p);
 W.forEach(w=>{w.a=AREA[w.s]||w.c;w.k=(w.p?'Prestige City, Meridian Park · Bengaluru, Karnataka':w.c)+' · Design phase, 3D'});
 // cities with Paisly projects: [city, state, latitude, longitude, label side ('l' or 'r'), label row]
-const CITIES=[['Bengaluru','Karnataka',12.9716,77.5946,'l',0],['Visakhapatnam','Andhra Pradesh',17.6868,83.2185,'r',0],['Rajahmundry','Andhra Pradesh',17.0005,81.804,'r',1],['Kakinada','Andhra Pradesh',16.9891,82.2475,'r',2],['Amalapuram','Andhra Pradesh',16.5787,82.0061,'r',3],['Vijayawada','Andhra Pradesh',16.5062,80.648,'l',1]];
+const CITIES=[['Bengaluru','Karnataka',12.9716,77.5946,'l',0],['Visakhapatnam','Andhra Pradesh',17.6868,83.2185,'r',0],['Rajahmundry','Andhra Pradesh',17.0005,81.804,'r',1],['Kakinada','Andhra Pradesh',16.9891,82.2475,'r',2],['Amalapuram','Andhra Pradesh',16.5787,82.0061,'r',3],['Vijayawada','Andhra Pradesh',16.5062,80.648,'l',1],['Hyderabad','Telangana',17.385,78.4867,'l',2]];
 // finished projects with photos, by city. Add a line here when a project's city is known.
 const LOC={'Prestige City, Meridian Park':'Bengaluru'};
 const cityOf=n=>{const c=CITIES.find(c=>c[0]===n);return c?[c[0]+', '+c[1]]:null};
@@ -890,7 +890,7 @@ document.addEventListener('paisly:b',()=>requestAnimationFrame(sizeHz));sizeHz()
 {const prj=(lat,lon)=>[(lon-68.18)*20.945,-1200.44*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))+837.85];
  const projIn=c=>B.map((p,k)=>({p,k})).filter(x=>LOC[x.p.t]===c);
  $('pins').innerHTML=CITIES.map(([c,s,la,lo,side,row],i)=>{const[x,y]=prj(la,lo);
-  const lx=side==='r'?372:(c==='Bengaluru'?150:205),ly=side==='r'?398+row*30:(c==='Bengaluru'?600:520),ex=side==='r'?lx-8:lx+8;
+  const LP={Bengaluru:[150,600],Vijayawada:[205,520],Hyderabad:[178,446]},lx=side==='r'?372:LP[c][0],ly=side==='r'?398+row*30:LP[c][1],ex=side==='r'?lx-8:lx+8;
   return`<g class="pin" data-c="${esc(c)}"><circle class="pulse" cx="${x}" cy="${y}" r="7" style="animation-delay:${i*.35}s"/><polyline points="${x},${y} ${ex},${ly-6} ${lx+(side==='r'?-2:2)},${ly-6}"/><circle class="dot" cx="${x}" cy="${y}" r="4.5"/><text x="${lx}" y="${ly}" text-anchor="${side==='r'?'start':'end'}">${esc(c)}</text></g>`}).join('');
  $('places').innerHTML=CITIES.map(([c,s])=>{const pr=projIn(c);
   return pr.length?pr.map(({p,k})=>`<li data-c="${esc(c)}"><button data-p="${k}" data-i="0"><img src="img/${p.ph[0].s}-t.webp" alt="" loading="lazy"><span><b>${esc(c)}</b><span>${esc(p.t)} · ${photos(p)} site photos</span></span><span class="go">View →</span></button></li>`).join('')
